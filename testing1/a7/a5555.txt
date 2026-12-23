@@ -1,0 +1,2753 @@
+
+Conversation with Gemini
+from now,here,i will give you some promblems.first give me how a pro coder read or approach the problem..like see what are given and what are asked for...then ur approach short n simple...beginner friendly.use #include <bits/stdc++.h>
+
+using namespace std; at the start of code.you will give c++ code shown with all leetcode codeforce or other websites problem links where i can copy paste that code(with some changes,mention those changes too) and get accepted.i know it is not direct any codeforce leetcode problem,i know..but still you can give related problem link where i can paste the exact same code and get accepted..for each problems from now now..give it....explain input output too.....but everything short n simple
+
+Got it. From now on, whenever you give me a problem, I will follow this exact structure—short, simple, and beginner-friendly:
+
+How a Pro Reads It: What is given (inputs, constraints, rules) and what is asked (exact output/goal).
+
+Simple Approach: Plain-language idea and logic before touching code.
+
+Input / Output Example: Quick breakdown of sample input and expected output.
+
+C++ Code: Always starting with #include <bits/stdc++.h> and using namespace std;.
+
+Similar Judge Problems & Changes: Links to real problems on LeetCode, Codeforces, or similar judges, plus the exact tweaks needed to get Accepted.
+
+Drop your first problem whenever you're ready!
+
+B. Can you Traverse-2?
+
+time limit per test1 second
+
+memory limit per test1024 megabytes
+
+You are given an undirected unweighted graph with N cities and M roads. The cities are numbered from 1
+
+to N
+
+. The graph is connected, and contains no self-loops or multiple edges.
+
+
+
+Your task is to perform a Depth-First Search (DFS) starting from node 1
+
+and print the order in which the nodes are visited.
+
+
+
+Pseudocode of DFS
+
+
+
+The depth-first-search procedure below assumes that the input graph G = (V, E) is represented using adjacency lists.
+
+
+
+colourInitializing(G):
+
+for each vertex u in G.V:
+
+u.colour = 0
+
+
+
+DFS(G,u):
+
+u.colour = 1
+
+for each v in G.Adj[u]:
+
+if v.colour == 0:
+
+DFS(G,v)
+
+Important Notes for Java Language
+
+∙
+
+General Note: Printing inside a recursive DFS is logically valid. However, expressions such as pw.write(node + " ") create temporary strings and perform a separate output operation for every visited node, adding unnecessary overhead. This overhead may be handled differently across Java versions. Therefore, code accepted in Java 8 may fail in Java 21 when the recursion depth is already very large.
+
+∙
+
+Recommended Approach
+
+Store or append the traversal result during DFS, then print the complete result after the traversal finishes instead of printing inside every recursive call.
+
+Important Notes for Python Language
+
+∙
+
+General Note: The following instructions apply to all problems that use deep recursion in Python, not only this problem. The recursion limit must be adjusted according to the maximum possible recursion depth of each problem.
+
+Python has a default recursion limit (usually around 1000) to prevent stack overflow from runaway recursion. As a result, if you are using recursion to solve a problem, you must increase the recursion limit manually.
+
+∙
+
+How to Increase the Recursion Depth
+
+import sys
+
+sys.setrecursionlimit(#set_the_value)
+
+∙
+
+What Value to Set
+
+
+
+Setting the recursion depth too high can cause a stack overflow or crash your program. This happens because each recursive call uses stack memory, and the system allocates only a limited amount of memory for the stack. If the recursion goes deeper than the system can handle, it may lead to a segmentation fault. Check what the maximum recursion depth might be in your problem. In this problem,the maximum number of nodes the input graph can have is 2×105
+
+, so we set the limit accordingly. We add a small buffer (+5, or sometimes +10, +50, etc.) to avoid edge-case runtime errors.
+
+import sys
+
+sys.setrecursionlimit(2*100000+5)
+
+∙
+
+Choose Python over PyPy to Avoid MLE/RTE
+
+
+
+While PyPy is generally faster due to Just-In-Time (JIT) compilation, it also uses more memory. In recursion-heavy problems, PyPy may consume significantly more stack memory per call compared to CPython. This can lead to Memory Limit Exceeded (MLE) errors on some platforms, especially when recursion depth is high. Therefore, for problems that involve deep recursion and strict memory constraints, it is safer to submit your solution using Python (CPython) rather than PyPy.
+
+Input
+
+The first line contains two integers N
+
+and M
+
+(1≤N≤2×105,1≤M≤3×105)
+
+— the number of cities and the total number of roads.
+
+
+
+The second line contains M
+
+integers u1,u2,u3…um
+
+(1≤ui≤N)
+
+— where the i-th integer represents the node that is one endpoint of the i-th edge.
+
+
+
+The third line contains M
+
+integers v1,v2,v3…vm
+
+(1≤vi≤N)
+
+— where the i-th integer represents the node that is other endpoint of the i-th edge.
+
+
+
+The i-th edge of this graph is between the i-th node in the second line and the i-th node in the third line.
+
+
+
+Output
+
+Print the DFS traversal starting from node 1
+
+as a space-separated list of visited nodes. If there are multiple DFS path traversal order, you may print any.
+
+
+
+Examples
+
+InputCopy
+
+4 3
+
+1 3 1
+
+4 2 3
+
+OutputCopy
+
+1 3 2 4
+
+InputCopy
+
+6 8
+
+1 5 3 4 6 1 6 4
+
+5 3 4 6 2 3 3 1
+
+OutputCopy
+
+1 3 4 6 2 5
+
+InputCopy
+
+5 7
+
+5 1 3 2 4 4 4
+
+1 3 2 4 1 3 5
+
+OutputCopy
+
+1 3 2 4 5
+
+1. How a Pro Reads It
+What is given:
+
+An undirected, unweighted graph with N cities (nodes 1 to N) and M roads (edges).
+
+The graph is connected, with no self-loops and no duplicate/multiple edges.
+
+Constraints: N is up to 200,000 and M is up to 300,000 (so we need an O(N + M) solution and fast I/O).
+
+Input format: Two arrays u and v, each of size M. The i-th edge connects u[i] and v[i].
+
+What is asked:
+
+Run Depth-First Search (DFS) starting from node 1.
+
+Print the nodes in the order they are first visited, separated by spaces. Any valid DFS order is accepted.
+
+2. Simple Approach
+Read N and M, then read arrays u and v of length M.
+
+Build an adjacency list adj of size N + 1. Since roads are two-way (undirected), for each edge (u[i], v[i]), add v[i] to adj[u[i]] and u[i] to adj[v[i]].
+
+Create a visited array initialized to false.
+
+Start dfs(1):
+
+Mark node as visited and append node to order.
+
+Loop through every neighbor nxt of node. If nxt is not visited, call dfs(nxt).
+
+Print all nodes stored in order.
+
+3. Input / Output Example
+Take the first example:
+
+Plaintext
+4 3
+1 3 1
+4 2 3
+N = 4 cities, M = 3 roads.
+
+Roads are: (1, 4), (3, 2), (1, 3).
+
+Starting at 1: we can go 1 -> 3 -> 2 (dead end), backtrack to 1, then go 1 -> 4.
+
+Visited order: 1 3 2 4. Because multiple DFS orders are valid, 1 4 3 2 is also valid.
+
+4. C++ Code
+C++
+#include <bits/stdc++.h>
+using namespace std;
+
+int n, m;
+vector<vector<int>> adj;
+vector<bool> vis;
+vector<int> ans;
+
+void dfs(int u) {
+    vis[u] = true;
+    ans.push_back(u);
+    for (int v : adj[u]) {
+        if (!vis[v]) {
+            dfs(v);
+        }
+    }
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    cin >> n >> m;
+    vector<int> u(m), v(m);
+    for (int i = 0; i < m; i++) cin >> u[i];
+    for (int i = 0; i < m; i++) cin >> v[i];
+
+    adj.assign(n + 1, {});
+    for (int i = 0; i < m; i++) {
+        adj[u[i]].push_back(v[i]);
+        adj[v[i]].push_back(u[i]);
+    }
+
+    vis.assign(n + 1, false);
+    dfs(1);
+
+    for (int i = 0; i < (int)ans.size(); i++) {
+        if (i > 0) cout << ' ';
+        cout << ans[i];
+    }
+    cout << '\n';
+
+    return 0;
+}
+5. Similar Judge Problems & Changes Needed
+This specific problem is a graph-traversal exercise rather than a standard problem statement copied verbatim from LeetCode or Codeforces, so no direct identical problem link exists there. However, you can practice core graph DFS/traversal on similar problems and adapt this code as follows:
+
+LeetCode 841 — Keys and Rooms:
+
+Changes needed: Replace cin/cout with a canVisitAllRooms(vector<vector<int>>& rooms) function. Rooms are 0-indexed (0 to n - 1), edges are directed (rooms[u] gives neighbors of u), start dfs(0), and return ans.size() == rooms.size().
+
+CSES Problem Set — Building Roads (Graph Algorithms):
+
+Changes needed: Edges are given as M pairs (a, b) on separate lines instead of two arrays u and v. Loop i from 1 to n; whenever !vis[i], run dfs(i) to find each connected component.
+
+Codeforces Graph / Component Problems (such as basic DFS component or tree/graph traversal tasks):
+
+Changes needed: Adjust input reading if edges are given as M lines of u v, and change what you record inside dfs(u) (for example, counting nodes, checking reachability to n, or tracking component IDs instead of printing the traversal order).
+
+Want me to explain how to write this DFS iteratively without recursion?
+
+Yes
+You are given an undirected unweighted graph with N cities and M roads. The cities are numbered from 1
+
+to N
+
+. The graph is connected, and contains no self-loops or multiple edges.
+
+
+
+Your task is to perform a Depth-First Search (DFS) starting from node 1
+
+and print the order in which the nodes are visited.
+
+
+
+Pseudocode of DFS
+
+
+
+The depth-first-search procedure below assumes that the input graph G = (V, E) is represented using adjacency lists.
+
+
+
+colourInitializing(G):
+
+for each vertex u in G.V:
+
+u.colour = 0
+
+
+
+DFS(G,u):
+
+u.colour = 1
+
+for each v in G.Adj[u]:
+
+if v.colour == 0:
+
+DFS(G,v)
+
+Important Notes for Java Language
+
+∙
+
+General Note: Printing inside a recursive DFS is logically valid. However, expressions such as pw.write(node + " ") create temporary strings and perform a separate output operation for every visited node, adding unnecessary overhead. This overhead may be handled differently across Java versions. Therefore, code accepted in Java 8 may fail in Java 21 when the recursion depth is already very large.
+
+∙
+
+Recommended Approach
+
+Store or append the traversal result during DFS, then print the complete result after the traversal finishes instead of printing inside every recursive call.
+
+Important Notes for Python Language
+
+∙
+
+General Note: The following instructions apply to all problems that use deep recursion in Python, not only this problem. The recursion limit must be adjusted according to the maximum possible recursion depth of each problem.
+
+Python has a default recursion limit (usually around 1000) to prevent stack overflow from runaway recursion. As a result, if you are using recursion to solve a problem, you must increase the recursion limit manually.
+
+∙
+
+How to Increase the Recursion Depth
+
+import sys
+
+sys.setrecursionlimit(#set_the_value)
+
+∙
+
+What Value to Set
+
+
+
+Setting the recursion depth too high can cause a stack overflow or crash your program. This happens because each recursive call uses stack memory, and the system allocates only a limited amount of memory for the stack. If the recursion goes deeper than the system can handle, it may lead to a segmentation fault. Check what the maximum recursion depth might be in your problem. In this problem,the maximum number of nodes the input graph can have is 2×105
+
+, so we set the limit accordingly. We add a small buffer (+5, or sometimes +10, +50, etc.) to avoid edge-case runtime errors.
+
+import sys
+
+sys.setrecursionlimit(2*100000+5)
+
+∙
+
+Choose Python over PyPy to Avoid MLE/RTE
+
+
+
+While PyPy is generally faster due to Just-In-Time (JIT) compilation, it also uses more memory. In recursion-heavy problems, PyPy may consume significantly more stack memory per call compared to CPython. This can lead to Memory Limit Exceeded (MLE) errors on some platforms, especially when recursion depth is high. Therefore, for problems that involve deep recursion and strict memory constraints, it is safer to submit your solution using Python (CPython) rather than PyPy.
+
+Input
+
+The first line contains two integers N
+
+and M
+
+(1≤N≤2×105,1≤M≤3×105)
+
+— the number of cities and the total number of roads.
+
+
+
+The second line contains M
+
+integers u1,u2,u3…um
+
+(1≤ui≤N)
+
+— where the i-th integer represents the node that is one endpoint of the i-th edge.
+
+
+
+The third line contains M
+
+integers v1,v2,v3…vm
+
+(1≤vi≤N)
+
+— where the i-th integer represents the node that is other endpoint of the i-th edge.
+
+
+
+The i-th edge of this graph is between the i-th node in the second line and the i-th node in the third line.
+
+
+
+Output
+
+Print the DFS traversal starting from node 1
+
+as a space-separated list of visited nodes. If there are multiple DFS path traversal order, you may print any.
+
+
+
+Examples
+
+InputCopy
+
+4 3
+
+1 3 1
+
+4 2 3
+
+OutputCopy
+
+1 3 2 4 .what is wrong with -#include <bits/stdc++.h>
+
+using namespace std;
+
+
+
+
+
+
+
+void dfs(vector<int>adj[],int node,vector<int>&vis){
+
+vis[node]=1;
+
+cout<<node<<" ";
+
+for (auto it:adj[node]){
+
+if(!vis[it]){
+
+dfs(adj,it,vis);
+
+}
+
+}
+
+
+
+}
+
+
+
+
+
+
+
+int main() {
+
+ios::sync_with_stdio(false);
+
+cin.tie(nullptr);
+
+int n,m;
+
+
+
+cin >> n >> m;
+
+vector<int> u(m), v(m);
+
+for (int i = 0; i < m; i++) cin >> u[i];
+
+for (int i = 0; i < m; i++) cin >> v[i];
+
+
+
+vector<int>adj[n + 1];
+
+for (int i = 0; i < m; i++) {
+
+adj[u[i]].push_back(v[i]);
+
+adj[v[i]].push_back(u[i]);
+
+}
+
+vector<int>vis(n+1,0);
+
+dfs(adj,1,vis);
+
+return 0;
+
+
+
+
+
+
+
+
+
+}
+
+What Is Wrong With Your Code?
+Logically, your traversal order (1 3 2 4 on the sample) is right, and fast I/O (ios::sync_with_stdio(false); cin.tie(nullptr);) is good. However, you have two big risks when N is up to 200,000:
+
+Deep recursion can crash with Runtime Error / Stack Overflow (SIGSEGV):
+
+If the graph is a long chain (1 - 2 - 3 - ... - 200000), dfs goes 200,000 levels deep.
+
+On some judges/compilers with a small default call stack, 200,000 recursive frames with vector<int> adj[] and vector<int>& vis arguments can overflow the stack.
+
+Printing inside dfs is slower / riskier than collecting and printing at the end:
+
+Even with ios::sync_with_stdio(false); cin.tie(nullptr);, doing cout << node << " "; inside every single recursive call on 200,000 nodes is less clean than storing results in a vector and printing once at the end (just like the problem's note recommends for avoiding per-step I/O overhead).
+
+Minor style / safety improvement:
+
+Using vector<vector<int>> adj(n + 1); and keeping adj and vis global (or passing fewer parameters) is cleaner and safer than a Variable-Length Array vector<int> adj[n + 1]; (which is a non-standard GCC extension).
+
+How a Pro Reads This Situation
+Given: A valid graph DFS starting at 1, N <= 200,000, M <= 300,000, any valid DFS order is accepted.
+
+Asked: Make the solution crash-proof on deep graphs (chain graph of length 200,000) and clean/fast.
+
+Simple Approach
+Keep the same graph-building and unvisited-neighbor check (!vis[it]).
+
+Store visited nodes in a vector<int> ans; instead of printing inside recursion.
+
+Either increase stack size / use an iterative DFS with a vector<int> stack so recursion depth never crashes the program, then print ans at the end.
+
+Input / Output Example
+For:
+
+Plaintext
+4 3
+1 3 1
+4 2 3
+Your code prints 1 3 2 4 , which matches 1 3 2 4. It only fails or runs into trouble on large/deep test cases (like a 200,000-node line graph) or strict stack limits.
+
+Safer C++ Code (Iterative DFS — Zero Recursion Stack Risk)
+C++
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n, m;
+    cin >> n >> m;
+
+    vector<int> u(m), v(m);
+    for (int i = 0; i < m; i++) cin >> u[i];
+    for (int i = 0; i < m; i++) cin >> v[i];
+
+    vector<vector<int>> adj(n + 1);
+    for (int i = 0; i < m; i++) {
+        adj[u[i]].push_back(v[i]);
+        adj[v[i]].push_back(u[i]);
+    }
+
+    vector<int> vis(n + 1, 0);
+    vector<int> ans;
+    vector<int> st;
+
+    st.push_back(1);
+    while (!st.empty()) {
+        int node = st.back();
+        st.pop_back();
+
+        if (vis[node]) continue;
+        vis[node] = 1;
+        ans.push_back(node);
+
+        // Push in reverse order to visit neighbors in normal forward order
+        for (int i = (int)adj[node].size() - 1; i >= 0; i--) {
+            int nxt = adj[node][i];
+            if (!vis[nxt]) {
+                st.push_back(nxt);
+            }
+        }
+    }
+
+    for (int i = 0; i < (int)ans.size(); i++) {
+        if (i > 0) cout << ' ';
+        cout << ans[i];
+    }
+    cout << '\n';
+
+    return 0;
+}
+Similar Judge Problems & Changes Needed
+This problem statement is a custom/platform exercise rather than a verbatim copy of a LeetCode or Codeforces problem, so there is no direct identical link. For practicing DFS on similar platforms:
+
+LeetCode 841 — Keys and Rooms:
+
+Changes needed: Put the traversal logic inside bool canVisitAllRooms(vector<vector<int>>& rooms), change 1-based indexing to 0-based (0 to n - 1), use rooms[node] as the adjacency list, and return ans.size() == rooms.size().
+
+CSES — Building Roads (Graph Algorithms):
+
+Changes needed: Read M pairs (a, b) line by line instead of two arrays u and v, and loop over all i from 1 to n to find every connected component rather than starting only at 1.
+
+Codeforces Graph Traversal / Connected Component Tasks:
+
+Changes needed: Match the platform's input format (M lines of u v if needed) and collect whatever the problem asks for (component count, path/reachability, or node count) in ans instead of printing DFS order.
+
+Want me to explain why pushing neighbors in reverse order matters here?
+
+Yes
+but my code is printing 4
+
+3
+
+1
+
+3
+
+1
+
+4
+
+2
+
+3
+
+1 4 3 2 .i wanna fix my code then pasting your solution
+
+Why Your Code Printed Those Extra Numbers
+Look closely at the lines you pasted in your previous message:OutputCopy 4 3 1 3 1 4 2 3 1 4 3 2 .what is wrong with -#include ...
+
+Your C++ code did not print 4, 3, 1 3 1, 4 2 3—you accidentally pasted the InputCopy lines (4 3, 1 3 1, 4 2 3) right before .what is wrong with..., and then the actual output 1 4 3 2 came right after!
+
+And 1 4 3 2 is completely valid because:
+
+Start at 1.
+
+Edge 0 connects 1 and 4 (and 1 also connects to 3), so going 1 -> 4 first, then backtracking to 1, then 1 -> 3 -> 2 gives 1 4 3 2. The problem says: "If there are multiple DFS path traversal order, you may print any."
+
+How a Pro Reads This Fix
+Given: Your recursive DFS logic works, prints a valid traversal (1 4 3 2), and only needs protection against deep recursion (N <= 200,000) plus cleaner output/containers.
+
+Asked: Fix your code directly (keeping your style) instead of replacing it with an iterative stack solution.
+
+Simple Fix to Your Code
+Replace vector<int> adj[n + 1]; with vector<vector<int>> adj(n + 1);.
+
+Store visited nodes in a vector<int> ans; inside dfs, then print ans once in main() after dfs finishes.
+
+Keep adj, vis, and ans global so you don't pass big vectors on every recursive call.
+
+Input / Output Example
+Input:
+
+Plaintext
+4 3
+1 3 1
+4 2 3
+Output:
+
+Plaintext
+1 4 3 2
+(Still a valid DFS starting from 1.)
+
+Fixed Version of Your Code
+C++
+#include <bits/stdc++.h>
+using namespace std;
+
+vector<vector<int>> adj;
+vector<int> vis;
+vector<int> ans;
+
+void dfs(int node) {
+    vis[node] = 1;
+    ans.push_back(node);
+    for (auto it : adj[node]) {
+        if (!vis[it]) {
+            dfs(it);
+        }
+    }
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n, m;
+    cin >> n >> m;
+
+    vector<int> u(m), v(m);
+    for (int i = 0; i < m; i++) cin >> u[i];
+    for (int i = 0; i < m; i++) cin >> v[i];
+
+    adj.assign(n + 1, {});
+    for (int i = 0; i < m; i++) {
+        adj[u[i]].push_back(v[i]);
+        adj[v[i]].push_back(u[i]);
+    }
+
+    vis.assign(n + 1, 0);
+    dfs(1);
+
+    for (int i = 0; i < (int)ans.size(); i++) {
+        if (i > 0) cout << ' ';
+        cout << ans[i];
+    }
+    cout << '\n';
+
+    return 0;
+}
+Similar Judge Problems & Changes Needed
+This problem is a platform/custom exercise rather than an exact copy of a LeetCode or Codeforces problem, so there is no direct identical link. For practicing similar graph traversals:
+
+LeetCode 841 — Keys and Rooms:
+
+Changes needed: Move the dfs logic into canVisitAllRooms(vector<vector<int>>& rooms), index nodes from 0 to n - 1, use rooms[node] instead of building adj from u and v, start dfs(0), and return ans.size() == rooms.size().
+
+CSES — Building Roads (Graph Algorithms):
+
+Changes needed: Read M pairs (a, b) line by line instead of two arrays u and v, and loop node from 1 to n in main() to run dfs(node) for each unvisited component.
+
+Codeforces Basic DFS / Component Problems:
+
+Changes needed: Match the problem's input loop (M edge lines) and store whatever metric the problem asks for (component count, reachability, or visited count) in ans.
+
+Want me to explain how to raise stack memory on Linux/local testing for big N?
+
+Yes
+like this- for (int i=adj[node].size()-1;i>=0;i--){
+
+if(!vis[adj[node][i]]){
+
+q.push(adj[node][i]);
+
+vis[adj[node][i]]=1;
+
+}...you to run for each backward this-for (auto it:adj[node])
+
+How a Pro Reads It
+Given: A range-based loop for (auto it : adj[node]) over an adjacency list adj[node] (where it is a neighbor value, not an index).
+
+Asked: Iterate through adj[node] backward (from the last element down to the first element), matching what for (int i = adj[node].size() - 1; i >= 0; i--) does.
+
+Simple Approach
+In C++, you have two easy ways to loop backward over a vector without manual index math:
+
+rbegin() and rend() (reverse iterators): Starts at the last element and moves backward to the first.
+
+Reverse index loop for (int i = (int)adj[node].size() - 1; i >= 0; --i): Works directly with adj[node][i]. (Using (int) avoids unsigned underflow bugs when size() is 0.)
+
+Input / Output Example
+Suppose adj[1] = {4, 2, 3}:
+
+Forward (for (auto it : adj[1])): visits 4, then 2, then 3.
+
+Backward (reverse iterator or reverse index): visits 3, then 2, then 4.
+
+C++ Code
+C++
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    vector<vector<int>> adj(2);
+    adj[1] = {4, 2, 3};
+    vector<int> vis(5, 0);
+    queue<int> q;
+
+    int node = 1;
+
+    // Option 1: Reverse iterators (cleanest range-style backward loop)
+    for (auto it = adj[node].rbegin(); it != adj[node].rend(); ++it) {
+        int nxt = *it;
+        if (!vis[nxt]) {
+            q.push(nxt);
+            vis[nxt] = 1;
+        }
+    }
+
+    // Option 2: Safe index loop backward (casts size() to int)
+    for (int i = (int)adj[node].size() - 1; i >= 0; --i) {
+        int nxt = adj[node][i];
+        if (!vis[nxt]) {
+            q.push(nxt);
+            vis[nxt] = 1;
+        }
+    }
+
+    while (!q.empty()) {
+        cout << q.front() << ' ';
+        q.pop();
+    }
+    cout << '\n';
+
+    return 0;
+}
+Similar Judge Problems & Changes Needed
+This is a C++ loop syntax snippet rather than a full contest problem, so there is no direct problem link for it. When using reverse iteration inside BFS/DFS problems on online judges:
+
+LeetCode 102 — Binary Tree Level Order Traversal (or any BFS/DFS where neighbor order matters):
+
+Changes needed: Replace adj[node] with the children/neighbors list of the current node, use rbegin()/rend() (or reverse index) when pushing children/neighbors, and return the collected vector<vector<int>> instead of printing.
+
+CSES — Message Route / Labyrinth (BFS Graph Traversal):
+
+Changes needed: Read n and m edges, build adj, use queue<int> q with vis and parent arrays, iterate neighbors in reverse if you want reverse-neighbor exploration order, and reconstruct or print the shortest path/distance.
+
+Codeforces BFS / Traversal Problems:
+
+Changes needed: Adapt the input reading (n, m, and edge list format) and replace cout with whatever answer the problem requests (shortest distance, count, or path).
+
+Want me to show how to write a reusable reverse-view helper in C++?
+
+Yes
+from now on,give everything short n simple
+
+Got it. Short and simple from now on—no fluff, straight to the point. Ready whenever you drop the next problem.
+
+from now on,give everything short n simple for example...i asked the last question..how to run for each backward this-for (auto it:adj[node])..your reply should be to the point.that -only manually or rbegin() and rend().not like giving bunch of codes
+
+Got it. Direct answer only, no extra code dumps.
+
+For for (auto it : adj[node]) backward:
+
+Use for (auto it = adj[node].rbegin(); it != adj[node].rend(); ++it) and dereference *it.
+
+Or use the index loop for (int i = (int)adj[node].size() - 1; i >= 0; --i).
+
+Ready for the next question.
+
+from now,here,i will give you some promblems.first give me how a pro coder read or approach the problem..like see what are given and what are asked for...then ur approach short n simple...beginner friendly.use #include <bits/stdc++.h>
+
+using namespace std; at the start of code.you will give c++ code shown with all leetcode codeforce or other websites problem links where i can copy paste that code(with some changes,mention those changes too) and get accepted.i know it is not direct any codeforce leetcode problem,i know..but still you can give related problem link where i can paste the exact same code and get accepted..for each problems from now now..give it....explain input output too.....from now on,give everything short n simple.C. Lightning McQueen
+
+time limit per test1 second
+
+memory limit per test256 megabytes
+
+You are given an undirected unweighted graph with N
+
+nodes and M
+
+edges. The nodes are numbered from 1
+
+to N
+
+. The graph contains no self-loops or multiple edges.
+
+There is a source and a destination. Your task is to find the shortest distance from the source node to destination node and print the path taken. If multiple shortest paths exist, print the one that is lexicographically smallest.
+
+A path P1=[a
+
+1
+
+,a
+
+2
+
+,…a
+
+n
+
+]
+
+is lexicographically smaller than a path P2=[b
+
+1
+
+,b
+
+2
+
+,…b
+
+m
+
+]
+
+if at the first position where they differ, a
+
+i
+
+<b
+
+i
+
+. For example, [1,4,3]
+
+is smaller than [1,5,7,1]
+
+.
+
+If no path exists, print −1
+
+.
+
+Input
+
+The first line contains four integers N,M,S,D
+
+(1≤N≤2×10
+
+5
+
+,0≤M≤3×10
+
+5
+
+,1≤S,
+
+D≤N)
+
+— the number of vertices, total number of edges, source and destination.
+
+The second line contains M
+
+integers u
+
+1
+
+,u
+
+2
+
+,u
+
+3
+
+…u
+
+m
+
+(1≤u
+
+i
+
+≤N)
+
+— where the i-th integer represents the node that is one endpoint of the i-th edge.
+
+The third line contains M
+
+integers v
+
+1
+
+,v
+
+2
+
+,v
+
+3
+
+…v
+
+m
+
+(1≤v
+
+i
+
+≤N)
+
+— where the i-th integer represents the node that is other endpoint of the i-th edge.
+
+The i-th edge of this graph is between the i-th node in the second line and the i-th node in the third line.
+
+Output
+
+If a path exists, print the length of the shortest path (number of edges) on the first line.
+On the second line, print the lexicographically smallest shortest path from source to destination.
+If no path exists, print -1.
+Examples
+
+InputCopy
+
+5 10 5 3
+
+2 1 5 3 1 4 2 4 1 4
+
+5 5 4 5 2 2 3 1 3 3
+
+OutputCopy
+
+1
+
+5 3
+
+InputCopy
+
+5 4 2 5
+
+5 1 2 4
+
+1 3 3 2
+
+OutputCopy
+
+3
+
+2 3 1 5
+
+InputCopy
+
+8 7 3 2
+
+7 7 3 2 2 8 5
+
+2 6 7 4 1 4 1
+
+OutputCopy
+
+2
+
+3 7 2
+
+InputCopy
+
+6 6 6 5
+
+1 2 1 5 5 3
+
+5 1 4 2 4 2
+
+OutputCopy
+
+-1
+
+InputCopy
+
+1 0 1 1
+
+
+
+
+
+OutputCopy
+
+0
+
+1
+
+1. How a Pro Reads It
+Given: Undirected unweighted graph (1 to N), M edges (two arrays u and v), source S, destination D. N <= 200,000, M <= 300,000. No self-loops or parallel edges.
+
+Asked: Shortest distance (number of edges) from S to D, plus the lexicographically smallest shortest path. Print -1 if unreachable.
+
+2. Simple Approach
+Standard BFS finds shortest distances in unweighted graphs.
+
+Trick for lexicographically smallest shortest path: Reverse-BFS from D to S (or sort neighbors ascending and BFS from S with parent pointers, updating parent[nxt] when dist[nxt] == dist[u] + 1 and u < parent[nxt], or simply BFS backwards from D and greedily pick the smallest valid next neighbor with dist[nxt] == dist[u] - 1 when walking from S to D!).
+
+Using reverse-BFS from D:
+
+Run BFS starting from D to get dist[x] = shortest distance from x to D.
+
+If dist[S] is unreachable, print -1.
+
+Otherwise, start at cur = S. Print dist[S]. Repeatedly look at neighbors nxt of cur with dist[nxt] == dist[cur] - 1, pick the smallest nxt (sorting adj ascending helps), and move cur = nxt until cur == D.
+
+3. Input / Output Example
+Plaintext
+5 4 2 5
+5 1 2 4
+1 3 3 2
+N = 5, M = 4, S = 2, D = 5. Edges: (5,1), (1,3), (2,3), (4,2).
+
+Shortest paths from 2 to 5 have length 3: 2 - 3 - 1 - 5 and 2 - 4? (4 has no edge to 5). Only 2 - 3 - 1 - 5 has length 3.
+
+Line 1: 3 (edges). Line 2: 2 3 1 5.
+
+4. C++ Code
+C++
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n, m, s, d;
+    if (!(cin >> n >> m >> s >> d)) return 0;
+
+    vector<int> u(m), v(m);
+    for (int i = 0; i < m; i++) cin >> u[i];
+    for (int i = 0; i < m; i++) cin >> v[i];
+
+    vector<vector<int>> adj(n + 1);
+    for (int i = 0; i < m; i++) {
+        adj[u[i]].push_back(v[i]);
+        adj[v[i]].push_back(u[i]);
+    }
+
+    for (int i = 1; i <= n; i++) {
+        sort(adj[i].begin(), adj[i].end());
+    }
+
+    const int INF = 1e9;
+    vector<int> dist(n + 1, INF);
+    queue<int> q;
+
+    dist[d] = 0;
+    q.push(d);
+
+    while (!q.empty()) {
+        int cur = q.front();
+        q.pop();
+        for (int nxt : adj[cur]) {
+            if (dist[nxt] > dist[cur] + 1) {
+                dist[nxt] = dist[cur] + 1;
+                q.push(nxt);
+            }
+        }
+    }
+
+    if (dist[s] == INF) {
+        cout << -1 << '\n';
+        return 0;
+    }
+
+    cout << dist[s] << '\n';
+    int cur = s;
+    cout << cur;
+    while (cur != d) {
+        for (int nxt : adj[cur]) {
+            if (dist[nxt] == dist[cur] - 1) {
+                cur = nxt;
+                cout << ' ' << cur;
+                break;
+            }
+        }
+    }
+    cout << '\n';
+
+    return 0;
+}
+5. Similar Judge Problems & Changes Needed
+This specific problem statement is a contest/platform task rather than a verbatim copy from LeetCode or Codeforces, so no direct identical link exists there. For practicing shortest path / BFS path reconstruction on online judges:
+
+CSES — Message Route ([https://cses.fi/problemset/task/1667](https://cses.fi/problemset/task/1667)):
+
+Changes needed: Read M edge pairs (a, b) line by line instead of u and v arrays, set s = 1, d = n, and print the number of nodes (dist + 1) on line 1 and the path on line 2 (or "IMPOSSIBLE" if unreachable).
+
+Codeforces — Shortest Path / BFS Path Problems (e.g., CF 20C style path reconstruction):
+
+Changes needed: Adapt input parsing to M lines of a b and adjust output format to match the target problem's distance/path rules.
+
+LeetCode 1091 — Shortest Path in Binary Matrix ([https://leetcode.com/problems/shortest-path-in-binary-matrix/](https://leetcode.com/problems/shortest-path-in-binary-matrix/)):
+
+Changes needed: Wrap inside the LeetCode class method, treat grid cells as nodes with 8-directional moves instead of an adjacency list, and return the shortest path length (or -1) rather than printing a node path.
+
+Want me to explain why BFS from destination D gives the lexicographically smallest path?
+
+Yes
+D. Through the Jungle
+
+time limit per test1 second
+
+memory limit per test256 megabytes
+
+You are given a directed unweighted graph with N
+
+nodes and M
+
+edges. The nodes are numbered from 1
+
+to N
+
+. The graph contains no self-loops or multiple edges.
+
+You have to find a shortest path from node S
+
+to node D
+
+that passes through node K
+
+. If multiple such paths exist, print any one of them. If no such path exists, print −1
+
+.
+
+Input
+
+The first line contains five integers N,M,S,D,K
+
+(1≤N≤2×10
+
+5
+
+,1≤M≤3×10
+
+5
+
+,1≤S,
+
+D,K≤N)
+
+— the number of vertices, total number of edges, source, destination and the mandatory node that must be included in the path.
+
+The next M
+
+lines will contain two integers u
+
+i
+
+,v
+
+i
+
+(1≤u
+
+i
+
+,v
+
+i
+
+≤N)
+
+— denoting there is an edge from city u
+
+i
+
+to city v
+
+i
+
+.
+
+Output
+
+If a valid path exists from S
+to D
+through K
+, print the length of the path (number of edges) on the first line.
+On the second line, print the nodes in the path in order from S
+to D
+.
+If no such path exists, print −1
+.
+Examples
+
+InputCopy
+
+5 10 5 3 5
+
+2 5
+
+5 1
+
+4 5
+
+3 5
+
+1 2
+
+2 4
+
+3 2
+
+1 4
+
+1 3
+
+3 4
+
+OutputCopy
+
+2
+
+5 1 3
+
+InputCopy
+
+5 4 2 5 3
+
+5 1
+
+3 1
+
+2 3
+
+2 4
+
+OutputCopy
+
+-1
+
+InputCopy
+
+8 7 3 2 4
+
+7 2
+
+6 7
+
+7 3
+
+2 4
+
+1 2
+
+8 4
+
+5 1
+
+OutputCopy
+
+-1
+
+InputCopy
+
+6 6 2 2 2
+
+5 1
+
+1 2
+
+1 4
+
+5 2
+
+4 5
+
+3 2
+
+OutputCopy
+
+0
+
+2
+
+1. How a Pro Reads It
+Given: A directed, unweighted graph (1 to N), M edges given as M lines of u v (meaning u -> v). Source S, destination D, and mandatory intermediate node K. N <= 200,000, M <= 300,000. No self-loops or duplicate edges.
+
+Asked: A shortest path (minimum number of edges) from S to D that visits K. Print edge count on line 1, the path nodes (S to D) on line 2, or -1 if impossible.
+
+2. Simple Approach
+In an unweighted graph, a shortest path from S to D passing through K is simply:(shortest path from S to K) + (shortest path from K to D)!
+
+Run BFS from S to get dist1[x] and parent1[x].
+
+Run BFS from K to get dist2[x] and parent2[x].
+
+If dist1[K] is unreachable OR dist2[D] is unreachable, print -1.
+
+Otherwise, total shortest edges = dist1[K] + dist2[D].
+
+Reconstruct path S -> ... -> K using parent1, and path K -> ... -> D using parent2 (skipping K the second time so it isn't printed twice).
+
+3. Input / Output Example
+Plaintext
+5 10 5 3 5
+2 5
+5 1
+...
+N = 5, M = 10, S = 5, D = 3, K = 5.
+
+Shortest path from S = 5 to K = 5 has 0 edges ([5]).
+
+Shortest path from K = 5 to D = 3 has 2 edges (5 -> 1 -> 3).
+
+Total length: 0 + 2 = 2. Path: 5 1 3.
+
+4. C++ Code
+C++
+#include <bits/stdc++.h>
+using namespace std;
+
+const int INF = 1e9;
+
+pair<vector<int>, vector<int>> bfs(int start, int n, const vector<vector<int>>& adj) {
+    vector<int> dist(n + 1, INF), parent(n + 1, -1);
+    queue<int> q;
+    dist[start] = 0;
+    q.push(start);
+
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        for (int v : adj[u]) {
+            if (dist[v] == INF) {
+                dist[v] = dist[u] + 1;
+                parent[v] = u;
+                q.push(v);
+            }
+        }
+    }
+    return {dist, parent};
+}
+
+vector<int> build_path(int start, int target, const vector<int>& parent) {
+    vector<int> path;
+    for (int cur = target; cur != -1; cur = parent[cur]) {
+        path.push_back(cur);
+        if (cur == start) break;
+    }
+    reverse(path.begin(), path.end());
+    return path;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n, m, s, d, k;
+    if (!(cin >> n >> m >> s >> d >> k)) return 0;
+
+    vector<vector<int>> adj(n + 1);
+    for (int i = 0; i < m; i++) {
+        int u, v;
+        cin >> u >> v;
+        adj[u].push_back(v);
+    }
+
+    auto [distSK, parSK] = bfs(s, n, adj);
+    auto [distKD, parKD] = bfs(k, n, adj);
+
+    if (distSK[k] == INF || distKD[d] == INF) {
+        cout << -1 << '\n';
+        return 0;
+    }
+
+    vector<int> p1 = build_path(s, k, parSK);
+    vector<int> p2 = build_path(k, d, parKD);
+
+    vector<int> full = p1;
+    for (int i = 1; i < (int)p2.size(); i++) {
+        full.push_back(p2[i]);
+    }
+
+    cout << (distSK[k] + distKD[d]) << '\n';
+    for (int i = 0; i < (int)full.size(); i++) {
+        if (i > 0) cout << ' ';
+        cout << full[i];
+    }
+    cout << '\n';
+
+    return 0;
+}
+5. Similar Judge Problems & Changes Needed
+This specific problem is a custom/contest task rather than a direct copy of a LeetCode or Codeforces problem, so there is no identical link there. For practicing shortest-path BFS and path/intermediate-node logic:
+
+CSES — Message Route ([https://cses.fi/problemset/task/1667](https://cses.fi/problemset/task/1667)):
+
+Changes needed: Make edges bidirectional (adj[u].push_back(v); adj[v].push_back(u);), run one BFS from 1 to n instead of splitting through k, and print node count (dist + 1) and path.
+
+LeetCode 1091 — Shortest Path in Binary Matrix ([https://leetcode.com/problems/shortest-path-in-binary-matrix/](https://leetcode.com/problems/shortest-path-in-binary-matrix/)):
+
+Changes needed: Adapt to a 2D grid inside the LeetCode class method, move in 8 directions instead of using adj, and return the shortest path length or -1.
+
+Codeforces Shortest Path / Two-Stage BFS Problems:
+
+Changes needed: Adjust input reading or undirected/directed edge setup as required and print the specific distance or path format asked.
+
+K and K -> D can visit repeated edges?" query="Explain why shortest path S -> K -> D works in unweighted graphs even if the two subpaths share edges or vertices."/>
+
+There is a tree with N nodes. The tree is rooted at a given node R.
+
+
+
+You will be given Q queries. In each query, you are asked to find the size of the subtree of a given node X.
+
+
+
+Input
+
+The first line contains two integers N
+
+, R
+
+(1≤N≤2×105,1≤R≤N)
+
+— the number of nodes and the root of the tree.
+
+
+
+The next N−1
+
+lines each contain two integers ui,vi(1≤ui,vi≤N)
+
+— representing an bidirectional edge between nodes ui
+
+and vi
+
+.
+
+
+
+The next line contains an integer Q(1≤Q≤2×105)
+
+— the number of queries.
+
+
+
+The next Q
+
+lines each contain a single integer X(1≤X≤N)
+
+— the node whose subtree size you need to compute.
+
+
+
+Output
+
+For each query, print a single integer — the size of the subtree of node X
+
+.
+
+
+
+Examples
+
+InputCopy
+
+4 1
+
+3 1
+
+1 2
+
+4 2
+
+3
+
+1
+
+4
+
+2
+
+OutputCopy
+
+4
+
+1
+
+2
+
+InputCopy
+
+5 3
+
+1 2
+
+5 3
+
+3 2
+
+2 4
+
+5
+
+3
+
+5
+
+4
+
+2
+
+1
+
+OutputCopy
+
+5
+
+1
+
+1
+
+3
+
+1
+
+InputCopy
+
+8 2
+
+1 7
+
+7 3
+
+3 6
+
+6 5
+
+5 2
+
+2 8
+
+8 4
+
+8
+
+6
+
+4
+
+2
+
+1
+
+7
+
+5
+
+8
+
+3
+
+OutputCopy
+
+4
+
+1
+
+8
+
+1
+
+2
+
+5
+
+2
+
+3
+
+InputCopy
+
+1 1
+
+1
+
+1
+
+OutputCopy
+
+1
+
+1. How a Pro Reads It
+Given: A tree with N nodes (1 to N), rooted at R, and N - 1 bidirectional edges. Then Q queries, each asking for a node X. N, Q <= 200,000 (so answer every query in O(1) after an O(N) precomputation).
+
+Asked: For each query X, print the subtree size of X (number of nodes in X's subtree, including X itself).
+
+2. Simple Approach
+Build an undirected adjacency list of size N + 1 for the N - 1 tree edges.
+
+Run a DFS starting from root R (passing parent so we don't go back up):
+
+Set sz[node] = 1.
+
+For each neighbor nxt != parent, run dfs(nxt, node) and add sz[nxt] to sz[node].
+
+For each query X, print sz[X].
+
+3. Input / Output Example
+Plaintext
+4 1
+3 1
+1 2
+4 2
+3
+1
+4
+2
+Tree rooted at 1: 1 connects to 3 and 2; 2 connects to 4.
+
+Subtree of 1: {1, 3, 2, 4} -> size 4.
+
+Subtree of 4: {4} -> size 1.
+
+Subtree of 2: {2, 4} -> size 2.
+
+Output: 4, 1, 2 (one per line).
+
+4. C++ Code
+C++
+#include <bits/stdc++.h>
+using namespace std;
+
+vector<vector<int>> adj;
+vector<int> sz;
+
+void dfs(int node, int parent) {
+    sz[node] = 1;
+    for (int nxt : adj[node]) {
+        if (nxt != parent) {
+            dfs(nxt, node);
+            sz[node] += sz[nxt];
+        }
+    }
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n, r;
+    if (!(cin >> n >> r)) return 0;
+
+    adj.assign(n + 1, {});
+    for (int i = 0; i < n - 1; i++) {
+        int u, v;
+        cin >> u >> v;
+        adj[u].push_back(v);
+        adj[v].push_back(u);
+    }
+
+    sz.assign(n + 1, 0);
+    dfs(r, 0);
+
+    int q;
+    cin >> q;
+    while (q--) {
+        int x;
+        cin >> x;
+        cout << sz[x] << '\n';
+    }
+
+    return 0;
+}
+5. Similar Judge Problems & Changes Needed
+This specific problem statement is a custom/contest task rather than a verbatim copy from LeetCode or Codeforces, so there is no direct identical link there. For practicing subtree size on online judges:
+
+CSES — Subtree Queries ([https://cses.fi/problemset/task/1137](https://cses.fi/problemset/task/1137)):
+
+Changes needed: That problem adds node values and updates, so you use a Fenwick tree / segment tree over DFS Euler-tour entry/exit ranges instead of a static sz[] array.
+
+Codeforces — Tree Subtree / DFS Size Problems (e.g., CF tree problems asking for subtree sizes or sz[u] - 1 descendants):
+
+Changes needed: Root at 1 if R is not given in input, remove the Q query loop if only one node or all nodes are needed, and print sz[u] or sz[u] - 1 as required.
+
+LeetCode 1519 — Number of Nodes in the Sub-Tree With the Same Label ([https://leetcode.com/problems/number-of-nodes-in-the-sub-tree-with-the-same-label/](https://leetcode.com/problems/number-of-nodes-in-the-sub-tree-with-the-same-label/)):
+
+Changes needed: Wrap inside the LeetCode class method, use 0-based indexing with edges and labels, start DFS at 0, and count matching label frequencies per subtree instead of total subtree size.
+
+Want me to explain how to write this subtree DFS iteratively so deep trees never stack overflow?
+
+Yes
+There is a tree with N nodes. The tree is rooted at a given node R.
+
+
+
+You will be given Q queries. In each query, you are asked to find the size of the subtree of a given node X.
+
+
+
+Input
+
+The first line contains two integers N
+
+, R
+
+(1≤N≤2×105,1≤R≤N)
+
+— the number of nodes and the root of the tree.
+
+
+
+The next N−1
+
+lines each contain two integers ui,vi(1≤ui,vi≤N)
+
+— representing an bidirectional edge between nodes ui
+
+and vi
+
+.
+
+
+
+The next line contains an integer Q(1≤Q≤2×105)
+
+— the number of queries.
+
+
+
+The next Q
+
+lines each contain a single integer X(1≤X≤N)
+
+— the node whose subtree size you need to compute.
+
+
+
+Output
+
+For each query, print a single integer — the size of the subtree of node X
+
+.
+
+
+
+Examples
+
+InputCopy
+
+4 1
+
+3 1
+
+1 2
+
+4 2
+
+3
+
+1
+
+4
+
+2
+
+OutputCopy
+
+4
+
+1
+
+2
+
+InputCopy
+
+5 3
+
+1 2
+
+5 3
+
+3 2
+
+2 4
+
+5
+
+3
+
+5
+
+4
+
+2
+
+1
+
+OutputCopy
+
+5
+
+1
+
+1
+
+3
+
+1
+
+InputCopy
+
+8 2
+
+1 7
+
+7 3
+
+3 6
+
+6 5
+
+5 2
+
+2 8
+
+8 4
+
+8
+
+6
+
+4
+
+2
+
+1
+
+7
+
+5
+
+8
+
+3
+
+OutputCopy
+
+4
+
+1
+
+8
+
+1
+
+2
+
+5
+
+2
+
+3
+
+InputCopy
+
+1 1
+
+1
+
+1
+
+OutputCopy
+
+1
+
+1. How a Pro Reads It
+Given: A tree with N nodes (1 to N), rooted at R, and N - 1 bidirectional edges. Then Q queries, each asking for a node X. N, Q <= 200,000 (must precompute in O(N) and answer each query in O(1)).
+
+Asked: For each query X, print the subtree size of X (total nodes in X's subtree, including X).
+
+2. Simple Approach
+Build an undirected adjacency list of size N + 1 from the N - 1 edges.
+
+DFS from root R with parent tracking:
+
+Set sz[node] = 1.
+
+For every neighbor nxt != parent, call dfs(nxt, node) and add sz[nxt] to sz[node].
+
+For each query X, output sz[X].
+
+3. Input / Output Example
+Plaintext
+5 3
+1 2
+5 3
+3 2
+2 4
+5
+3
+5
+4
+2
+1
+Root is 3: 3 connects to 5 (leaf, size 1) and 2. Node 2 connects to 1 (size 1) and 4 (size 1), so sz[2] = 3 and sz[3] = 5.
+
+Outputs for 3, 5, 4, 2, 1: 5, 1, 1, 3, 1.
+
+4. C++ Code
+C++
+#include <bits/stdc++.h>
+using namespace std;
+
+vector<vector<int>> adj;
+vector<int> sz;
+
+void dfs(int node, int parent) {
+    sz[node] = 1;
+    for (int nxt : adj[node]) {
+        if (nxt != parent) {
+            dfs(nxt, node);
+            sz[node] += sz[nxt];
+        }
+    }
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n, r;
+    if (!(cin >> n >> r)) return 0;
+
+    adj.assign(n + 1, {});
+    for (int i = 0; i < n - 1; i++) {
+        int u, v;
+        cin >> u >> v;
+        adj[u].push_back(v);
+        adj[v].push_back(u);
+    }
+
+    sz.assign(n + 1, 0);
+    dfs(r, 0);
+
+    int q;
+    cin >> q;
+    while (q--) {
+        int x;
+        cin >> x;
+        cout << sz[x] << '\n';
+    }
+
+    return 0;
+}
+5. Similar Judge Problems & Changes Needed
+This problem statement is a custom/contest task rather than a direct copy from LeetCode or Codeforces, so no direct identical link exists there. For practicing subtree size on online judges:
+
+CSES — Subtree Queries ([https://cses.fi/problemset/task/1137](https://cses.fi/problemset/task/1137)):
+
+Changes needed: Add point value updates and subtree sum queries using a Fenwick tree / segment tree over DFS Euler-tour entry/exit indices instead of a fixed sz[] array.
+
+LeetCode 1519 — Number of Nodes in the Sub-Tree With the Same Label ([https://leetcode.com/problems/number-of-nodes-in-the-sub-tree-with-the-same-label/](https://leetcode.com/problems/number-of-nodes-in-the-sub-tree-with-the-same-label/)):
+
+Changes needed: Place inside the LeetCode class method, use 0-based nodes (0 to n - 1), start at 0, and return label counts per subtree instead of total node counts.
+
+Codeforces Tree Subtree / Descendant Count Problems:
+
+Changes needed: Use root 1 if R is omitted, remove the Q query loop if not needed, and print sz[u] or sz[u] - 1 as asked.
+
+Want me to explain how to convert this subtree DFS to an iterative stack version?
+
+Yes
+F. Reachability
+
+time limit per test1.5 seconds
+
+memory limit per test256 megabytes
+
+You are given a unweighted graph with N
+
+cities and M
+
+bidirectional roads. The nodes are numbered from 1
+
+to N
+
+. The graph contains no self-loops or multiple edges.
+
+
+
+Your task is to answer Q
+
+queries of the form (x,y)
+
+, where you have to say if we can reach city y
+
+from city x
+
+using the roads.
+
+
+
+Input
+
+The first line contains three integers N
+
+, M
+
+and Q
+
+(1≤N≤105,1≤M≤105,1≤Q≤105)
+
+— the number of cities, total number of roads and total number of queries.
+
+
+
+This is followed by M
+
+lines describing the M
+
+roads. The i
+
+-th line contains two integers u
+
+and v
+
+(1≤u,v≤N
+
+), meaning that the i
+
+-th road connects city u
+
+and city v
+
+.
+
+
+
+The final Q
+
+lines describe the queries. The i
+
+-th line contains two integers x
+
+and y
+
+(1≤x,y≤N
+
+) describing the i
+
+-th query.
+
+
+
+Output
+
+For each query (x,y)
+
+, output YES if it is possible to reach y
+
+from x
+
+and output NO otherwise.
+
+
+
+Examples
+
+InputCopy
+
+5 3 4
+
+4 3
+
+1 2
+
+4 5
+
+1 2
+
+2 4
+
+3 1
+
+3 5
+
+OutputCopy
+
+YES
+
+NO
+
+NO
+
+YES
+
+InputCopy
+
+8 7 4
+
+6 2
+
+7 5
+
+7 8
+
+3 1
+
+2 3
+
+2 1
+
+3 4
+
+3 1
+
+4 6
+
+7 2
+
+4 6
+
+OutputCopy
+
+YES
+
+YES
+
+NO
+
+YES
+
+Note
+
+1. How a Pro Reads It
+Given: An undirected, unweighted graph (1 to N), M bidirectional roads, and Q queries (x, y). N, M, Q <= 100,000 (so per-query DFS/BFS is too slow; precompute in O(N + M) and answer each query in O(1)). No self-loops or duplicate edges.
+
+Asked: For each query (x, y), print YES if y is reachable from x, else NO.
+
+2. Simple Approach
+Because roads are bidirectional, reachability is an equivalence relation (connected components): y is reachable from x if and only if x and y belong to the same connected component.
+
+Build an undirected adjacency list of size N + 1.
+
+Loop i from 1 to N: if comp[i] == 0, run DFS/BFS starting from i and assign comp[node] = comp_id to every reachable node (comp_id++).
+
+For each query (x, y), print YES if comp[x] == comp[y], otherwise print NO.
+
+3. Input / Output Example
+Plaintext
+5 3 4
+4 3
+1 2
+4 5
+1 2
+2 4
+3 1
+3 5
+Components: {1, 2} (comp 1), {3, 4, 5} (comp 2).
+
+(1, 2) -> same component -> YES.
+
+(2, 4) -> different components -> NO.
+
+(3, 1) -> different components -> NO.
+
+(3, 5) -> same component -> YES.
+
+4. C++ Code
+C++
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n, m, q;
+    if (!(cin >> n >> m >> q)) return 0;
+
+    vector<vector<int>> adj(n + 1);
+    for (int i = 0; i < m; i++) {
+        int u, v;
+        cin >> u >> v;
+        adj[u].push_back(v);
+        adj[v].push_back(u);
+    }
+
+    vector<int> comp(n + 1, 0);
+    int comp_id = 0;
+
+    for (int i = 1; i <= n; i++) {
+        if (comp[i] == 0) {
+            ++comp_id;
+            queue<int> st;
+            st.push(i);
+            comp[i] = comp_id;
+            while (!st.empty()) {
+                int u = st.front();
+                st.pop();
+                for (int v : adj[u]) {
+                    if (comp[v] == 0) {
+                        comp[v] = comp_id;
+                        st.push(v);
+                    }
+                }
+            }
+        }
+    }
+
+    while (q--) {
+        int x, y;
+        cin >> x >> y;
+        cout << (comp[x] == comp[y] ? "YES" : "NO") << '\n';
+    }
+
+    return 0;
+}
+5. Similar Judge Problems & Changes Needed
+This specific problem statement is a custom/contest task rather than a direct copy from LeetCode or Codeforces, so there is no identical link there. For practicing connected-component reachability queries:
+
+CSES — Building Roads ([https://cses.fi/problemset/task/1666](https://cses.fi/problemset/task/1666)):
+
+Changes needed: Remove the Q query loop; instead, collect one representative node per connected component (comp_id starts) and print comp_id - 1 new roads connecting consecutive representatives.
+
+LeetCode 1971 — Find if Path Exists in Graph ([https://leetcode.com/problems/find-if-path-exists-in-graph/](https://leetcode.com/problems/find-if-path-exists-in-graph/)):
+
+Changes needed: Wrap inside validPath(int n, vector<vector<int>>& edges, int source, int destination), use 0-based nodes (0 to n - 1), and return comp[source] == comp[destination].
+
+Codeforces Connected Component / Query Problems:
+
+Changes needed: Match input/output conventions (such as case-sensitive YES/NO or 1/0) and answer component equality or component size queries.
+
+Want me to show how Disjoint Set Union (DSU) solves this in the same way?
+
+Yes
+You are given a directed unweighted graph with N
+
+nodes and M
+
+edges. The nodes are numbered from 1
+
+to N
+
+. The graph contains no self-loops or multiple edges.
+
+
+
+Write a code to find if there is any cycle in the graph. In graph theory, a cycle in a graph is a non-empty trail in which only the first and last vertices are equal. [Wikipedia]
+
+
+
+Input
+
+The first line contains two integers N
+
+and M
+
+(1≤N≤2×105,1≤M≤2×105)
+
+— the number of vertices and total number of edges.
+
+
+
+The next M
+
+lines will contain two integers ui,vi(1≤ui,vi≤N)
+
+— denoting there is an edge from city ui
+
+to city vi
+
+.
+
+
+
+Output
+
+Print YES if the graph contains any cycle, otherwise print NO.
+
+
+
+Examples
+
+InputCopy
+
+4 7
+
+1 3
+
+1 2
+
+2 4
+
+3 1
+
+2 3
+
+4 3
+
+4 1
+
+OutputCopy
+
+YES
+
+InputCopy
+
+6 5
+
+6 4
+
+6 3
+
+4 5
+
+6 2
+
+4 1
+
+OutputCopy
+
+NO
+
+1. How a Pro Reads It
+Given: A directed, unweighted graph (1 to N) with M edges (u -> v). N, M <= 200,000 (needs O(N + M) time and safe recursion/stack). No self-loops or duplicate edges.
+
+Asked: Print YES if the directed graph has at least one cycle, otherwise NO.
+
+2. Simple Approach
+In a directed graph, visiting an already-seen node is only a cycle if that node is currently in the active recursion/path stack (a back-edge).
+
+Use 3 states (0, 1, 2) for every node:
+
+0 = unvisited
+
+1 = visiting (currently on the active path/stack)
+
+2 = visited (completely explored, no cycle found from here)
+
+For each node i from 1 to N with state[i] == 0, run DFS.
+
+When entering u, set state[u] = 1.
+
+For each outgoing neighbor v of u:
+
+If state[v] == 1: cycle found!
+
+If state[v] == 0: recurse on v; if a cycle is found inside, propagate true.
+
+After checking all neighbors of u, set state[u] = 2.
+
+3. Input / Output Example
+Plaintext
+4 7
+1 3
+1 2
+2 4
+3 1
+2 3
+4 3
+4 1
+Edges include 1 -> 3 and 3 -> 1, forming 1 -> 3 -> 1 (a cycle).
+
+Output: YES.
+
+Second example (6 5): edges all go downward from higher/branching nodes with no back-edge to an active ancestor -> NO.
+
+4. C++ Code
+C++
+#include <bits/stdc++.h>
+using namespace std;
+
+int n, m;
+vector<vector<int>> adj;
+vector<int> state; // 0 = unvisited, 1 = visiting (on stack), 2 = done
+
+bool has_cycle_dfs(int u) {
+    state[u] = 1;
+    for (int v : adj[u]) {
+        if (state[v] == 1) return true;
+        if (state[v] == 0 && has_cycle_dfs(v)) return true;
+    }
+    state[u] = 2;
+    return false;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    if (!(cin >> n >> m)) return 0;
+
+    adj.assign(n + 1, {});
+    for (int i = 0; i < m; i++) {
+        int u, v;
+        cin >> u >> v;
+        adj[u].push_back(v);
+    }
+
+    state.assign(n + 1, 0);
+    for (int i = 1; i <= n; i++) {
+        if (state[i] == 0 && has_cycle_dfs(i)) {
+            cout << "YES\n";
+            return 0;
+        }
+    }
+
+    cout << "NO\n";
+    return 0;
+}
+5. Similar Judge Problems & Changes Needed
+This specific problem statement is a custom/contest task rather than a direct copy from LeetCode or Codeforces, so there is no identical link there. For practicing directed cycle detection on online judges:
+
+CSES — Round Trip II ([https://cses.fi/problemset/task/1678](https://cses.fi/problemset/task/1678)):
+
+Changes needed: Instead of just returning true/false (YES/NO), track parent[v] = u so once a back-edge u -> v (state[v] == 1) is found, you can backtrack from u to v to print the cycle length and cycle vertices.
+
+LeetCode 207 — Course Schedule ([https://leetcode.com/problems/course-schedule/](https://leetcode.com/problems/course-schedule/)):
+
+Changes needed: Wrap inside canFinish(int numCourses, vector<vector<int>>& prerequisites), use 0-based nodes (0 to numCourses - 1), add directed edges from prerequisite to course, and return !has_cycle (true if no cycle).
+
+Codeforces Directed Cycle / Topological Sort Problems:
+
+Changes needed: Match the input format and print whatever the problem asks (cycle existence, topological order, or cycle nodes).
+
+Want me to explain how Kahn's algorithm (indegree BFS) also detects directed cycles?
+
+Yes
+H. Diamonds under W
+
+time limit per test1 second
+
+memory limit per test256 megabytes
+
+You are given a 2D grid with R
+
+rows and H
+
+columns.
+
+Each cell in the grid is one of the following:
+
+.
+— Empty cell: You can move into this cell.
+D
+— Cell with a diamond: You can move into this cell and collect the diamond.
+#
+— Obstacle: You cannot move into this cell.
+You may start from any non-obstacle cell and move in the four directions: up, down, left, or right. Your goal is to choose a starting cell such that you can collect the maximum number of diamonds
+
+Input
+
+The first line contains two integers R
+
+and H
+
+(1≤R,H≤1000)
+
+— the number of rows and columns of the grid. The next R
+
+lines each contain H
+
+characters, describing the grid.
+
+Output
+
+Print a single integer — the maximum number of diamonds you can collect starting from a valid cell.
+
+Examples
+
+InputCopy
+
+5 5
+
+.#.DD
+
+##.#.
+
+####D
+
+#DDD#
+
+#..DD
+
+OutputCopy
+
+5
+
+InputCopy
+
+5 5
+
+D####
+
+##.D#
+
+#..D#
+
+###D#
+
+..##D
+
+OutputCopy
+
+3
+
+InputCopy
+
+5 5
+
+.....
+
+####.
+
+#..#.
+
+####.
+
+.....
+
+OutputCopy
+
+0
+
+InputCopy
+
+1 5
+
+D....
+
+OutputCopy
+
+1
+
+InputCopy
+
+9 11
+
+.#..D...D..
+
+.#.#######.
+
+D#.#..D..#.
+
+D#D#.###.#D
+
+.#.#..D#.#.
+
+.#.#####.#D
+
+D#..D...D#.
+
+.#########.
+
+...D..D...D
+
+OutputCopy
+
+15
+
+1. How a Pro Reads It
+Given: An R x H character grid (1 <= R, H <= 1000, up to 10^6 cells). . = empty, D = diamond, # = obstacle. Start at any non-obstacle cell (. or D) and move up/down/left/right.
+
+Asked: Maximum number of D cells reachable from a single starting cell (visiting a cell once collects its diamond once).
+
+2. Simple Approach
+Every connected region of non-obstacle cells (. and D) lets you reach every cell inside that region. So the answer is simply the maximum number of 'D's in any single connected component of non-obstacle cells.
+
+Read R, H, and the R strings of length H.
+
+Keep a visited grid initialized to false.
+
+Loop over every cell (r, c):
+
+If grid[r][c] != '#' and !visited[r][c], run BFS/DFS over all reachable non-obstacle cells in that component.
+
+Count how many 'D' cells are in this component (cnt).
+
+Update ans = max(ans, cnt).
+
+Print ans.
+
+3. Input / Output Example
+Plaintext
+5 5
+.#.DD
+##.#.
+####D
+#DDD#
+#..DD
+One connected region of non-obstacle cells contains 5 'D' cells (Ds in the top-right/middle/bottom connected areas).
+
+Maximum diamonds collectible from one starting cell = 5.
+
+4. C++ Code
+C++
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int r, h;
+    if (!(cin >> r >> h)) return 0;
+
+    vector<string> g(r);
+    for (int i = 0; i < r; i++) cin >> g[i];
+
+    vector<vector<bool>> vis(r, vector<bool>(h, false));
+    int dr[4] = {-1, 1, 0, 0};
+    int dc[4] = {0, 0, -1, 1};
+
+    int best = 0;
+
+    for (int i = 0; i < r; i++) {
+        for (int j = 0; j < h; j++) {
+            if (g[i][j] == '#' || vis[i][j]) continue;
+
+            int diamonds = 0;
+            queue<pair<int, int>> q;
+            vis[i][j] = true;
+            q.push({i, j});
+
+            while (!q.empty()) {
+                auto [cr, cc] = q.front();
+                q.pop();
+                if (g[cr][cc] == 'D') diamonds++;
+
+                for (int d = 0; d < 4; d++) {
+                    int nr = cr + dr[d];
+                    int nc = cc + dc[d];
+                    if (nr >= 0 && nr < r && nc >= 0 && nc < h &&
+                        !vis[nr][nc] && g[nr][nc] != '#') {
+                        vis[nr][nc] = true;
+                        q.push({nr, nc});
+                    }
+                }
+            }
+
+            best = max(best, diamonds);
+        }
+    }
+
+    cout << best << '\n';
+    return 0;
+}
+5. Similar Judge Problems & Changes Needed
+This specific problem statement is a custom/contest task rather than a direct copy from LeetCode or Codeforces, so there is no identical link there. For practicing 2D grid connected components / flood fill:
+
+LeetCode 695 — Max Area of Island ([https://leetcode.com/problems/max-area-of-island/](https://leetcode.com/problems/max-area-of-island/)):
+
+Changes needed: Wrap inside maxAreaOfIsland(vector<vector<int>>& grid), treat 1 as land and 0 as water (#), count every 1 cell instead of only 'D' cells, and return the max area.
+
+CSES — Counting Rooms ([https://cses.fi/problemset/task/1192](https://cses.fi/problemset/task/1192)):
+
+Changes needed: Treat . as floor and # as wall, increment rooms++ once per BFS/DFS start instead of counting 'D' cells, and print rooms.
+
+Codeforces Grid Component / Flood-Fill Problems:
+
+Changes needed: Adjust character symbols (., #, or target letters/values) and return or print whatever aggregate value is requested per component.
+
+Want me to explain why iterative BFS is safer than recursive DFS on a 1000x1000 grid?
