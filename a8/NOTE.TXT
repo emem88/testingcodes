@@ -1,0 +1,2184 @@
+
+Conversation with Gemini
+from now,here,i will give you some promblems.first give me how a pro coder read or approach the problem..like see what are given and what are asked for...then ur approach short n simple...beginner friendly.use #include <bits/stdc++.h>
+
+using namespace std; at the start of code.you will give c++ code shown with all leetcode codeforce or other websites problem links where i can copy paste that code(with some changes,mention those changes too) and get accepted.i know it is not direct any codeforce leetcode problem,i know..but still you can give related problem link where i can paste the exact same code and get accepted..for each problems from now now..give it....explain input output too.....from now on,give everything short n simple..no comment inside ur solution entire code block
+
+Got it—from now on, for every problem you share, I'll break it down short, simple, and beginner-friendly in this exact flow:
+
+How a Pro Reads It: What is given, what is asked, and key constraints/edge cases to spot first.
+
+Simple Approach: Plain, beginner-friendly logic.
+
+Input & Output: What goes in and what comes out.
+
+C++ Code: Starts with #include <bits/stdc++.h> and using namespace std;, with no comments inside the code block.
+
+Practice Links & Needed Tweaks: Related problem links on platforms like LeetCode or Codeforces (only real, verified ones from search when needed), plus the exact small changes needed to get accepted there.
+
+Drop your first problem whenever you're ready!
+
+A. Friendship
+
+time limit per test1 second
+
+memory limit per test1024 megabytes
+
+Study material: http://www.shafaetsplanet.com/?p=763
+
+
+
+There is a group of N
+
+people living in a small village. Each person in the village has a unique identity — labeled with an integer value between 1 and N. Initially, the villagers don't have any friends. As time passes, they begin to form friendships.
+
+
+
+In this problem, you will be given information of K
+
+friendships. You have to print an integer value that denotes the size of their friend circle.
+
+
+
+Suppose five people are living in the village, labeled 1, 2, 3, 4, and 5. Initially, the size of each friend circle is one, since no friendships have been formed yet. One day, person 1 and person 2 become friends. So, the size of their friend circle becomes two. The next day, person 3 and person 4 become friends, and the size of their friend circle becomes two as well. After a few days, person 1 and person 4 become friends. Now, the size of their combined friend circle becomes four, consisting of persons 1, 2, 3, and 4.
+
+
+
+Input
+
+The first line contains two integers N
+
+, K
+
+(1≤N,K≤3×105)
+
+— the total number of people, total number of friendship created.
+
+
+
+The next K lines contain two integers ai,aj(1≤ai,aj≤N,ai≠aj)
+
+— two people become friends.
+
+
+
+Output
+
+For each friendship formation, output a single integer on a new line representing the size of the friend circle that the two people belong to after becoming friends.
+
+
+
+Examples
+
+InputCopy
+
+8 7
+
+2 4
+
+4 5
+
+3 6
+
+4 7
+
+3 1
+
+2 7
+
+6 2
+
+OutputCopy
+
+2
+
+3
+
+2
+
+4
+
+3
+
+4
+
+7
+
+InputCopy
+
+6 5
+
+4 6
+
+2 6
+
+1 6
+
+1 4
+
+1 2
+
+OutputCopy
+
+2
+
+3
+
+4
+
+4
+
+4
+
+InputCopy
+
+2 1
+
+1 2
+
+OutputCopy
+
+2
+
+InputCopy
+
+5 7
+
+4 5
+
+3 5
+
+3 4
+
+2 5
+
+2 3
+
+1 5
+
+1 4
+
+OutputCopy
+
+2
+
+3
+
+3
+
+4
+
+4
+
+5
+
+5
+
+1. How a Pro Reads It
+Given: N people (numbered 1 to N) starting with zero friendships, followed by K friendship pairs (ai, aj). Up to 300000 people and 300000 pairs, with a 1 second time limit.
+
+Asked: After each pair (ai, aj) becomes friends, print the total size of their connected friend circle.
+
+Key Clue: Friendships are mutual and chain together (if 1 is friends with 2, and 2 is friends with 4, 1 and 4 are in the same circle). Because N and K are up to 300000 in 1 second, we need nearly O(1) time per operation—classic Disjoint Set Union (DSU) with path compression and union by size. Also watch out for already-friends pairs: don't double-count their size.
+
+2. Simple Approach
+Think of each person as starting in their own group of size 1.
+
+For each pair (a, b), find the group leader ("root") of a and b.
+
+If they have different leaders, merge the smaller group into the larger group and add their sizes together.
+
+If they already have the same leader, nothing new merges, so the size stays the same.
+
+Print the size of that group's leader.
+
+3. Input & Output
+Input: First line has N and K. Next K lines each have two integers a and b (1 to N, a not equal to b).
+
+Output: K lines, each printing one integer—the size of the friend circle containing a and b after processing that pair.
+
+4. C++ Code
+C++
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n, k;
+    cin >> n >> k;
+
+    vector<int> parent(n + 1), sz(n + 1, 1);
+    for (int i = 1; i <= n; i++) {
+        parent[i] = i;
+    }
+
+    auto find_set = [&](auto& self, int v) -> int {
+        if (parent[v] == v) return v;
+        return parent[v] = self(self, parent[v]);
+    };
+
+    for (int i = 0; i < k; i++) {
+        int a, b;
+        cin >> a >> b;
+        int ra = find_set(find_set, a);
+        int rb = find_set(find_set, b);
+
+        if (ra != rb) {
+            if (sz[ra] < sz[rb]) swap(ra, rb);
+            parent[rb] = ra;
+            sz[ra] += sz[rb];
+        }
+
+        cout << sz[ra] << "\n";
+    }
+
+    return 0;
+}
+5. Practice Links & Needed Tweaks
+Related Problem: Road Construction on CSES (see also USACO Guide DSU Solution and CP-Algorithms Disjoint Set Union).
+
+Changes Needed for CSES Road Construction:
+
+Track components = n and largest = 1.
+
+Whenever ra != rb (a successful merge happens), decrement components by 1 and update largest = max(largest, sz[ra]).
+
+Change the output line from cout << sz[ra] << "\n"; to cout << components << " " << largest << "\n";.
+
+Want a step-by-step trace on the first example input?
+
+Yes
+B. Help the King!
+
+time limit per test1 second
+
+memory limit per test1024 megabytes
+
+In the kingdom of Beluga, there are N
+
+cities connected by M
+
+bidirectional roads. Each road has a maintenance cost. There is at least one way to travel between any two cities.
+
+
+
+The king is worried about the growing cost of maintaining all these roads. To fix this, he asks his advisors for help.
+
+
+
+The council suggests keeping only the roads needed to connect all the cities with the least total maintenance cost. Instead of building new roads, the king decides to save money by removing some of the existing ones.
+
+
+
+Since you're known for your programming skills, the king calls on you. He wants you to figure out the minimum total maintenance cost that can be achieved by removing some roads—while still making sure that all the cities remain connected.
+
+
+
+Input
+
+The first line contains two integers N,M(2≤N≤2×105,1≤M≤3×105)
+
+— the number of vertices, total number of edges.
+
+
+
+The next M
+
+lines will contain three integers ui,vi,wi(1≤ui,vi≤N,1≤wi≤106)
+
+— there is an edge between the node ui
+
+and the node vi
+
+with a maintenance cost wi
+
+.
+
+
+
+Output
+
+The output should contain a single integer, with the minimum total maintenance cost achievable.
+
+
+
+Examples
+
+InputCopy
+
+4 3
+
+3 4 5
+
+3 1 5
+
+2 1 2
+
+OutputCopy
+
+12
+
+InputCopy
+
+6 5
+
+2 6 3
+
+2 3 3
+
+2 1 4
+
+6 5 1
+
+5 4 2
+
+OutputCopy
+
+13
+
+InputCopy
+
+2 1
+
+1 2 9
+
+OutputCopy
+
+9
+
+InputCopy
+
+5 7
+
+1 2 8
+
+1 4 3
+
+1 5 4
+
+2 4 8
+
+2 3 5
+
+4 3 4
+
+3 5 5
+
+OutputCopy
+
+16
+
+1. How a Pro Reads It
+Given: N cities (1 to N) and M bidirectional roads (ui, vi, wi) with maintenance cost wi, where all cities are already reachable from one another (N up to 200000, M up to 300000, wi up to 1000000).
+
+Asked: Keep a subset of roads that keeps all N cities connected with the minimum total maintenance cost (meaning we find the Minimum Spanning Tree weight).
+
+Key Clue: "Keep only the roads needed to connect all cities with least total cost" is the exact definition of a Minimum Spanning Tree (MST). Also, total cost can reach up to 200000 * 1000000 = 2 * 10^11, so use long long for the answer.
+
+2. Simple Approach
+Use Kruskal's Algorithm with Disjoint Set Union (DSU):
+
+List all roads with their cost w and sort them from smallest cost to largest cost.
+
+Start with every city in its own separate group.
+
+Go through the sorted roads one by one: if the two cities belong to different groups, merge their groups and add this road's cost to the total. If they are already in the same group, skip it (adding it would create a redundant cycle).
+
+Stop once all N cities are in one single group (N - 1 roads added).
+
+3. Input & Output
+Input: First line has N and M. Next M lines each have u, v, and w (road between u and v with cost w).
+
+Output: A single integer—the minimum total cost of the kept roads.
+
+4. C++ Code
+C++
+#include <bits/stdc++.h>
+using namespace std;
+
+struct Edge {
+    int u, v;
+    long long w;
+    bool operator<(const Edge& other) const {
+        return w < other.w;
+    }
+};
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n, m;
+    cin >> n >> m;
+
+    vector<Edge> edges(m);
+    for (int i = 0; i < m; i++) {
+        cin >> edges[i].u >> edges[i].v >> edges[i].w;
+    }
+
+    sort(edges.begin(), edges.end());
+
+    vector<int> parent(n + 1), sz(n + 1, 1);
+    for (int i = 1; i <= n; i++) {
+        parent[i] = i;
+    }
+
+    auto find_set = [&](auto& self, int x) -> int {
+        if (parent[x] == x) return x;
+        return parent[x] = self(self, parent[x]);
+    };
+
+    long long total_cost = 0;
+    int merged_edges = 0;
+
+    for (const auto& e : edges) {
+        int ru = find_set(find_set, e.u);
+        int rv = find_set(find_set, e.v);
+        if (ru != rv) {
+            if (sz[ru] < sz[rv]) swap(ru, rv);
+            parent[rv] = ru;
+            sz[ru] += sz[rv];
+            total_cost += e.w;
+            merged_edges++;
+            if (merged_edges == n - 1) break;
+        }
+    }
+
+    cout << total_cost << "\n";
+
+    return 0;
+}
+5. Practice Links & Needed Tweaks
+Related Problems: Road Reparation on CSES, Minimum Spanning Tree on GeeksforGeeks, and Minimum Spanning Tree on Naukri Code 360 (see also USACO Guide Minimum Spanning Trees and CP-Algorithms Kruskal's MST).
+
+Changes Needed for CSES Road Reparation:
+
+CSES allows disconnected graphs, so after the loop check if (merged_edges == n - 1).
+
+If merged_edges == n - 1, print total_cost; otherwise print "IMPOSSIBLE".   
+CSES
+
+Changes Needed for GeeksforGeeks MST:
+
+Instead of reading from cin, adapt the loop to read from the given adjacency list adj (0-indexed vertices 0 to V - 1) and return total_cost from the function.
+
+E07 : Road Reparation | Graph Algorithms | CodeNCode   
+YouTube
+
+This video walks through Kruskal's algorithm and DSU on the closely related Road Reparation minimum spanning tree problem.
+
+Want me to trace how Kruskal's skips cycle edges on sample 4?
+
+Yes
+Again MST
+
+time limit per test1 second
+
+memory limit per test256 megabytes
+
+You are given a bidirectional weighted graph with N
+
+nodes and M
+
+edges. The nodes are numbered from 1
+
+to N
+
+. The graph contains no self-loops or multiple edges.
+
+
+
+Your task is to find the total cost of the second-best Minimum Spanning Tree. If no such tree exists, print −1
+
+.
+
+
+
+Note: The second-best MST must have a total weight strictly greater than that of the best (minimum) MST.
+
+
+
+Input
+
+The first line contains four integers N,M(2≤N≤103,1≤M≤2×103)
+
+— the number of vertices, total number of edges.
+
+
+
+The next M
+
+lines will contain three integers ui,vi,wi(1≤ui,vi≤N,1≤wi≤106)
+
+— there is an edge between the node ui
+
+and the node vi
+
+with a weight wi
+
+.
+
+
+
+Output
+
+Output the total cost of the second-best Minimum Spanning Tree. If no such tree exists, print −1
+
+.
+
+
+
+Examples
+
+InputCopy
+
+6 7
+
+1 2 1
+
+2 3 2
+
+3 1 3
+
+1 4 5
+
+4 5 4
+
+5 6 5
+
+6 4 5
+
+OutputCopy
+
+18
+
+InputCopy
+
+5 5
+
+1 2 3
+
+2 3 4
+
+3 4 5
+
+4 5 1
+
+5 1 2
+
+OutputCopy
+
+11
+
+
+
+
+
+Codeforces (c) Copyright 2010-2026 Mike Mirzayanov
+
+The only programming contests Web 2.0 platform
+
+Server time: Dec/26/2026 05:21:11UTC-8 (l2).
+
+1. How a Pro Reads It
+Given: A simple undirected weighted graph with N nodes (1 to N) and M edges (ui, vi, wi) (N up to 1000, M up to 2000, wi up to 1000000).
+
+Asked: The cost of the second-best Minimum Spanning Tree—meaning a spanning tree whose total weight is strictly greater (>) than the best MST weight, and as small as possible. Print -1 if none exists.
+
+Key Clue: Since N is at most 1000 and M is at most 2000, trying to ban each of the N - 1 MST edges one by one and running Kruskal's again takes around (N - 1) * M operations (~2 * 10^6 steps), which easily passes in 1 second without needing heavy LCA trees. Notice the strict inequality new_cost > mst_cost: if another spanning tree ties mst_cost, it is not counted as strictly greater. Use long long for weights.
+
+2. Simple Approach
+Sort all M edges by weight from smallest to largest.
+
+Run Kruskal's once to build the first MST, record its mst_cost, and save the indices of the edges used in it (up to N - 1 edges).
+
+For each edge idx that was part of the first MST:
+
+Run Kruskal's again on all edges except edge idx.
+
+If a full spanning tree is formed (used == N - 1) and its total cost is strictly greater than mst_cost, update second_best = min(second_best, cur_cost).
+
+If no valid strictly greater spanning tree was found, print -1; otherwise print second_best.
+
+3. Input & Output
+Input: First line has N and M. Next M lines each have u, v, and w (an edge between u and v of weight w).
+
+Output: One integer—the smallest spanning tree weight strictly greater than the best MST weight, or -1 if impossible.
+
+4. C++ Code
+C++
+#include <bits/stdc++.h>
+using namespace std;
+
+struct Edge {
+    int u, v;
+    long long w;
+    bool operator<(const Edge& other) const {
+        return w < other.w;
+    }
+};
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n, m;
+    cin >> n >> m;
+
+    vector<Edge> edges(m);
+    for (int i = 0; i < m; i++) {
+        cin >> edges[i].u >> edges[i].v >> edges[i].w;
+    }
+
+    sort(edges.begin(), edges.end());
+
+    auto run_kruskal = [&](int skip_idx, vector<int>* chosen_indices, long long& out_cost, int& out_used) {
+        vector<int> parent(n + 1), sz(n + 1, 1);
+        for (int i = 1; i <= n; i++) parent[i] = i;
+
+        auto find_set = [&](auto& self, int x) -> int {
+            if (parent[x] == x) return x;
+            return parent[x] = self(self, parent[x]);
+        };
+
+        out_cost = 0;
+        out_used = 0;
+
+        for (int i = 0; i < m; i++) {
+            if (i == skip_idx) continue;
+            int ru = find_set(find_set, edges[i].u);
+            int rv = find_set(find_set, edges[i].v);
+            if (ru != rv) {
+                if (sz[ru] < sz[rv]) swap(ru, rv);
+                parent[rv] = ru;
+                sz[ru] += sz[rv];
+                out_cost += edges[i].w;
+                out_used++;
+                if (chosen_indices != nullptr) {
+                    chosen_indices->push_back(i);
+                }
+                if (out_used == n - 1) break;
+            }
+        }
+    };
+
+    long long mst_cost = 0;
+    int mst_used = 0;
+    vector<int> mst_edge_indices;
+    run_kruskal(-1, &mst_edge_indices, mst_cost, mst_used);
+
+    if (mst_used != n - 1) {
+        cout << -1 << "\n";
+        return 0;
+    }
+
+    const long long INF = LLONG_MAX;
+    long long ans = INF;
+
+    for (int idx : mst_edge_indices) {
+        long long cur_cost = 0;
+        int cur_used = 0;
+        run_kruskal(idx, nullptr, cur_cost, cur_used);
+        if (cur_used == n - 1 && cur_cost > mst_cost) {
+            ans = min(ans, cur_cost);
+        }
+    }
+
+    if (ans == INF) {
+        cout << -1 << "\n";
+    } else {
+        cout << ans << "\n";
+    }
+
+    return 0;
+}
+5. Practice Links & Needed Tweaks
+Related Problems & Guides: Second Best Minimum Spanning Tree on GeeksforGeeks and GeeksforGeeks Second Best MST Article (see also CP-Algorithms Second Best MST).   
+GeeksforGeeks
+
+Changes Needed for GeeksforGeeks Second Best Minimum Spanning Tree:
+
+GeeksforGeeks uses a class method taking V and edges[][] with 0-indexed nodes (0 to V - 1) instead of cin/cout.
+
+Set n = V, build edges from edges[i][0], edges[i][1], edges[i][2], initialize parent[i] = i for 0 <= i < n, and return (ans == INF ? -1 : (int)ans); instead of printing.
+
+Want a walkthrough of sample 1 to see how 18 is formed?
+
+Yes
+D. Mission Unreachable
+
+time limit per test1.5 seconds
+
+memory limit per test256 megabytes
+
+You are given an undirected weighted graph with N
+
+nodes and M
+
+edges. The nodes are numbered from 1
+
+to N
+
+. The graph contains no self-loops or multiple edges.
+
+
+
+You are also given two nodes, a source S
+
+and a destination D
+
+. Now you have to remove some edges so that it is no longer possible to reach D
+
+from S
+
+.
+
+
+
+The removal process works as follows: choose a value K
+
+and remove every edge whose weight is less than or equal to K
+
+. Your task is to find the minimum possible non-negative integer value of K
+
+that makes D
+
+unreachable from S
+
+.
+
+
+
+Input
+
+The first line contains a single integer T
+
+(1≤T≤105)
+
+the number of test cases. Each of the test case contains four lines.
+
+
+
+The first line contains two integers N
+
+, M
+
+, S
+
+and D
+
+(1≤N≤105,1≤M≤105,1≤S,D≤N,S≠D)
+
+— the number of nodes, the total number of edges, the source and the destination.
+
+
+
+The second line contains M
+
+integers u1,u2,u3…um
+
+(1≤ui≤N)
+
+— where the i
+
+-th integer represents the node that is one endpoint of the i
+
+-th edge.
+
+
+
+The third line contains M
+
+integers v1,v2,v3…vm
+
+(1≤vi≤N)
+
+— where the i
+
+-th integer represents the node that is other endpoint of the i
+
+-th edge.
+
+
+
+The fourth line contains M
+
+integers w1,w2,w3…wm
+
+(1≤wi≤108)
+
+— where the i
+
+-th integer represents the weight of the i
+
+-th edge.
+
+
+
+For each test case, the i
+
+-th edge of the graph is an undirected edge between the i
+
+-th value in the second line and the i
+
+-th value in the third line.
+
+
+
+It is guaranteed that the sum of N
+
+and M
+
+over all test cases is at most 2×105
+
+.
+
+
+
+Output
+
+For each test case, print a single non-negative integer — the minimum value of K
+
+such that after removing all edges with weight less than or equal to K
+
+, there is no path from S
+
+to D
+
+.
+
+
+
+Examples
+
+InputCopy
+
+1
+
+4 5 3 4
+
+1 2 1 4 2
+
+3 3 4 3 4
+
+3 4 5 6 7
+
+OutputCopy
+
+6
+
+InputCopy
+
+2
+
+3 1 1 3
+
+3
+
+2
+
+5
+
+3 1 2 3
+
+2
+
+3
+
+5
+
+OutputCopy
+
+0
+
+5
+
+
+
+
+
+Codeforces (c) Copyright 2010-2026 Mike Mirzayanov
+
+The only programming contests Web 2.0 platform
+
+Server time: Dec/26/2026 05:21:38UTC-8 (l2).
+
+Desktop ve
+
+1. How a Pro Reads It
+Given: T test cases, each with an undirected weighted graph (N nodes, M edges), a source S, and a destination D. Edges are given across three lines (u1..uM, v1..vM, w1..wM). Total N + M across all test cases is at most 200000, and weights go up to 10^8.
+
+Asked: Find the smallest non-negative integer K such that removing every edge with weight less than or equal to K (w <= K) disconnects S from D (meaning only edges with weight strictly greater than K, i.e., w > K, remain, and S cannot reach D).
+
+Key Clue: Removing all edges with w <= K leaves only edges with w > K. As K increases, fewer edges stay (w > K becomes stricter), so reachability from S to D goes from possible to impossible—a monotonic property. Even simpler: sort edges from largest weight to smallest weight, merge connected components with DSU, and the first edge weight w that connects S and D means if we ban w and everything smaller (K = w), S and D won't be connected! (If they never connect even with all edges, K = 0 already disconnects them.)
+
+2. Simple Approach
+Read N, M, S, D, then read u[0..M-1], v[0..M-1], and w[0..M-1] into M edges.
+
+Sort the edges in descending order of weight (heaviest edges first).
+
+Start with every node in its own DSU group. Walk through edges from heaviest to lightest:
+
+Union the two endpoints of the current edge.
+
+The moment find(S) == find(D), this edge's weight w is the bottleneck bridge that connects them. If we set K = w, this edge and every lighter edge (weight <= w) get removed, so S and D become disconnected. Stop and answer w.
+
+If the loop finishes and S and D are still not connected, they were never connected to begin with, so print 0.
+
+3. Input & Output
+Input: First line has T test cases. Each test case has 4 lines: N M S D, then M values of u, then M values of v, then M values of w.
+
+Output: For each test case, one integer—the minimum non-negative K such that keeping only edges with weight > K leaves D unreachable from S.
+
+4. C++ Code
+C++
+#include <bits/stdc++.h>
+using namespace std;
+
+struct Edge {
+    int u, v;
+    long long w;
+    bool operator<(const Edge& other) const {
+        return w > other.w;
+    }
+};
+
+void solve() {
+    int n, m, s, d;
+    cin >> n >> m >> s >> d;
+
+    vector<int> u(m), v(m);
+    vector<long long> w(m);
+    for (int i = 0; i < m; i++) cin >> u[i];
+    for (int i = 0; i < m; i++) cin >> v[i];
+    for (int i = 0; i < m; i++) cin >> w[i];
+
+    if (s == d) {
+        cout << 0 << "\n";
+        return;
+    }
+
+    vector<Edge> edges(m);
+    for (int i = 0; i < m; i++) {
+        edges[i] = {u[i], v[i], w[i]};
+    }
+    sort(edges.begin(), edges.end());
+
+    vector<int> parent(n + 1), sz(n + 1, 1);
+    for (int i = 1; i <= n; i++) parent[i] = i;
+
+    auto find_set = [&](auto& self, int x) -> int {
+        if (parent[x] == x) return x;
+        return parent[x] = self(self, parent[x]);
+    };
+
+    auto unite = [&](int a, int b) {
+        int ra = find_set(find_set, a);
+        int rb = find_set(find_set, b);
+        if (ra != rb) {
+            if (sz[ra] < sz[rb]) swap(ra, rb);
+            parent[rb] = ra;
+            sz[ra] += sz[rb];
+        }
+    };
+
+    for (const auto& e : edges) {
+        unite(e.u, e.v);
+        if (find_set(find_set, s) == find_set(find_set, d)) {
+            cout << e.w << "\n";
+            return;
+        }
+    }
+
+    cout << 0 << "\n";
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int t;
+    cin >> t;
+    while (t--) {
+        solve();
+    }
+
+    return 0;
+}
+5. Practice Links & Needed Tweaks
+Related Problems: LeetCode 1697 - Checking Existence of Edge Length Limited Paths and LeetCode 778 - Swim in Rising Water.   
+LeetCode
+
+Changes Needed for LeetCode 1697:
+
+LeetCode uses a class method vector<bool> distanceLimitedPathsExist(int n, vector<vector<int>>& edgeList, vector<vector<int>>& queries) with 0-indexed nodes (0 to n - 1) instead of cin/cout.   
+LeetCode
+
+Sort edgeList in ascending order of edge length and sort queries by limit (keeping original query indices), then union edges while edge_length < limit and check find(p) == find(q).   
+Anurag Goel
+
+Want a step-by-step trace of sample 2's two test cases?
+
+Yes
+E. Task Selection I
+
+time limit per test1 second
+
+memory limit per test256 megabytes
+
+You are a busy person with lots of tasks to do. You have a schedule of tasks represented by intervals of time, where each interval represents a task that you need to complete. However, you can only work on one task at a time, and you want to complete as many tasks as possible.
+
+
+
+Given a list of N
+
+intervals of time, your task is to determine the maximum number of tasks you can complete and which tasks they are.
+
+
+
+Input
+
+The input consists of a single integer N
+
+(1≤N≤105
+
+) representing the number of available tasks, followed by N
+
+lines for each of the task. The i
+
+th task is represented by two space-separated integers Si
+
+and Ei
+
+(0≤Si≤Ei≤109
+
+), the start and the end time of the task respectively.
+
+
+
+Output
+
+Output a single integer k
+
+, the maximum number of tasks you can complete, followed by k
+
+lines describing the k
+
+tasks you can complete.
+
+
+
+If there are multiple solutions with the same maximum number of tasks, print any one of them.
+
+
+
+Examples
+
+InputCopy
+
+6
+
+1 3
+
+2 5
+
+3 7
+
+4 6
+
+6 8
+
+7 9
+
+OutputCopy
+
+3
+
+1 3
+
+4 6
+
+7 9
+
+InputCopy
+
+5
+
+1 4
+
+2 5
+
+6 7
+
+4 8
+
+3 6
+
+OutputCopy
+
+2
+
+1 4
+
+6 7
+
+InputCopy
+
+7
+
+0 4
+
+3 4
+
+1 5
+
+9 10
+
+6 9
+
+2 3
+
+1 2
+
+OutputCopy
+
+3
+
+1 2
+
+3 4
+
+6 9
+
+
+
+
+
+Codeforces (c) Copyright 2010-2026 Mike Mirzayanov
+
+The only programming contests Web 2.0 platform
+
+Server time: Dec/26/2026 05:21:59UTC-8 (l2).
+
+Desktop version, switch to mobile version.
+
+Privacy Policy | Terms and Conditions
+
+Supported by
+
+Telegram
+
+1. How a Pro Reads It
+Given: N intervals (Si, Ei) (N up to 100000, times up to 10^9), representing start and end times of tasks you can do one at a time.
+
+Asked: The maximum number k of non-overlapping tasks you can finish, plus the k tasks themselves (any valid choice works).
+
+Key Clue: This is the classic Activity Selection greedy problem—always pick the task that finishes earliest so you free up your time as soon as possible. Also check the sample outputs carefully: in sample 1 (1 3, 4 6, 7 9), a task starting at 4 is picked after 1 3 (start > last_end), meaning touching boundaries aren't merged into the same chain here (start > cur_end).
+
+2. Simple Approach
+Store each task as (end_time, start_time) so sorting by earliest finish time is effortless.
+
+Sort all tasks by end_time ascending (and start_time ascending on ties).
+
+Keep track of last_end (initialized to -1 since start times are at least 0).
+
+For each task (end_t, start_t):
+
+If start_t > last_end, pick this task, save (start_t, end_t) in your answer list, and set last_end = end_t.
+
+Print the count of picked tasks, then each picked task's start and end.
+
+3. Input & Output
+Input: First line has N. Next N lines each have two integers S and E (0 to 10^9, S <= E).
+
+Output: First line has k (max tasks you can do), followed by k lines each printing S and E of a chosen task.
+
+4. C++ Code
+C++
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    cin >> n;
+
+    vector<pair<long long, long long>> tasks(n);
+    for (int i = 0; i < n; i++) {
+        long long s, e;
+        cin >> s >> e;
+        tasks[i] = {e, s};
+    }
+
+    sort(tasks.begin(), tasks.end());
+
+    long long last_end = -1;
+    vector<pair<long long, long long>> chosen;
+
+    for (const auto& t : tasks) {
+        long long e = t.first;
+        long long s = t.second;
+        if (s > last_end) {
+            chosen.push_back({s, e});
+            last_end = e;
+        }
+    }
+
+    cout << chosen.size() << "\n";
+    for (const auto& p : chosen) {
+        cout << p.first << " " << p.second << "\n";
+    }
+
+    return 0;
+}
+5. Practice Links & Needed Tweaks
+Related Problems: LeetCode 435 - Non-overlapping Intervals and GeeksforGeeks - Activity Selection.
+
+Changes Needed for LeetCode 435 (Non-overlapping Intervals):   
+LeetCode
+
+LeetCode asks for the minimum number of intervals to remove (n - max_kept) using a function eraseOverlapIntervals(vector<vector<int>>& intervals) instead of cin/cout.   
+NeetCode
+
+LeetCode treats touching intervals like [1, 2] and [2, 3] as non-overlapping, so use s >= last_end and return (int)intervals.size() - kept_count.
+
+Changes Needed for GeeksforGeeks Activity Selection:
+
+Adapt into GeeksforGeeks's activitySelection(vector<int> &start, vector<int> &finish) function, pair finish[i] with start[i], use s >= last_end if boundary touches count, and return kept_count;.
+
+
+GeeksforGeeks
+Want a step-by-step trace of why sorting by end time beats sorting by start time?
+
+Yes
+F. Task Selection II
+
+time limit per test1 second
+
+memory limit per test256 megabytes
+
+Given N
+
+tasks and M
+
+people, where each task has a start time and end time, implement a greedy algorithm to find the maximum number of tasks that can be completed by M
+
+people.
+
+
+
+Each task can only be completed by one person and a person can only be assigned one task at a time. Two tasks cannot be completed simultaneously by the same person.
+
+
+
+Input
+
+The first line of the input contains T
+
+(1≤T≤100
+
+), the number of test cases. For each test case, first line of the input consists of two integers N
+
+and M
+
+(1≤N,M≤103
+
+), the number of activities and the number people respectively. This is followed by N
+
+lines representing the activities. Each line contains two integers Si
+
+and Ei
+
+(0≤Si≤Ei≤109
+
+) representing the start and end time of the activity respectively. Finally, note that the sum of N
+
+over all test cases and the sum of M
+
+over all test cases will both be at most 2000
+
+.
+
+
+
+Output
+
+For each test case, output a single integer representing the maximum number of activities that can be completed.
+
+
+
+Examples
+
+InputCopy
+
+1
+
+5 2
+
+1 5
+
+3 6
+
+2 5
+
+8 10
+
+6 9
+
+OutputCopy
+
+4
+
+InputCopy
+
+2
+
+5 2
+
+1 4
+
+2 5
+
+6 7
+
+4 8
+
+3 6
+
+6 2
+
+1 5
+
+4 10
+
+8 17
+
+12 15
+
+9 11
+
+14 18
+
+OutputCopy
+
+3
+
+5
+
+InputCopy
+
+2
+
+5 2
+
+1 10
+
+2 10
+
+6 7
+
+4 8
+
+3 6
+
+8 3
+
+5 7
+
+2 4
+
+6 8
+
+8 10
+
+1 3
+
+7 9
+
+3 5
+
+2 6
+
+OutputCopy
+
+2
+
+7
+
+1. How a Pro Reads It
+Given: T test cases, each with N tasks (Si, Ei) and M people (N, M up to 1000 per test case, sum of N and sum of M across all test cases each at most 2000, times up to 10^9). Each task goes to at most one person, and each person does non-overlapping tasks.
+
+Asked: The maximum total number of tasks completed across all M people using a greedy algorithm.
+
+Key Clue: This extends activity selection from 1 person to M people. Sort tasks by earliest end time first, and track each person's last_end time (starting at -1 for all M people). When a task (s, e) arrives, assign it to an available person whose last_end is less than s (last_end < s). Picking the person with the largest valid last_end (the one who finished most recently before s) leaves earlier-finishing people free for even earlier tasks.
+
+2. Simple Approach
+Sort all N tasks by end_time ascending (and start_time ascending on ties).
+
+Keep an array person_end of size M, initialized to -1 for every person.
+
+For each task (start_t, end_t):
+
+Look through all M people for the one with person_end[p] < start_t who has the largest person_end[p].
+
+If such a person exists, update person_end[best_p] = end_t and add 1 to ans.
+
+Print ans for each test case.
+
+3. Input & Output
+Input: First line has T test cases. Each test case starts with N and M, followed by N lines each containing start time S and end time E.
+
+Output: For each test case, one integer—the maximum number of tasks completed by the M people.
+
+4. C++ Code
+C++
+#include <bits/stdc++.h>
+using namespace std;
+
+void solve() {
+    int n, m;
+    cin >> n >> m;
+
+    vector<pair<long long, long long>> tasks(n);
+    for (int i = 0; i < n; i++) {
+        long long s, e;
+        cin >> s >> e;
+        tasks[i] = {e, s};
+    }
+
+    sort(tasks.begin(), tasks.end());
+
+    vector<long long> person_end(m, -1);
+    int completed = 0;
+
+    for (const auto& t : tasks) {
+        long long e = t.first;
+        long long s = t.second;
+
+        int best_person = -1;
+        long long best_end = -2;
+
+        for (int p = 0; p < m; p++) {
+            if (person_end[p] < s && person_end[p] > best_end) {
+                best_end = person_end[p];
+                best_person = p;
+            }
+        }
+
+        if (best_person != -1) {
+            person_end[best_person] = e;
+            completed++;
+        }
+    }
+
+    cout << completed << "\n";
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int t;
+    cin >> t;
+    while (t--) {
+        solve();
+    }
+
+    return 0;
+}
+5. Practice Links & Needed Tweaks
+Related Problems: LeetCode 2402 - Meeting Rooms III and LeetCode 253 - Meeting Rooms II.
+
+Changes Needed for LeetCode 2402 (Meeting Rooms III):
+
+LeetCode uses mostBooked(int n, vector<vector<int>>& meetings) and sorts meetings by original start time, delaying meetings when all n rooms are busy instead of dropping them.
+
+Track room_count[r] for each room, allow room_end[r] <= start (touching intervals don't conflict), and return the room index with the highest room_count (breaking ties by smaller room index).
+
+
+LeetCode
++ 2
+Want a step-by-step trace of sample 1 with 2 people?
+
+Yes
+G. Tasks and Deadlines
+
+time limit per test1 second
+
+memory limit per test256 megabytes
+
+You have to process n
+
+(1≤n≤2⋅105
+
+) tasks. Each task has a duration and a deadline, and you will process the tasks in some order one after another. Your reward for a task is d−f
+
+where d
+
+is its deadline and f
+
+is your finishing time. (The starting time is 0
+
+, and you have to process all tasks even if a task would yield negative reward.)
+
+
+
+What is your maximum reward if you act optimally?
+
+
+
+Input
+
+The first input line has an integer n
+
+: the number of tasks.
+
+
+
+After this, there are n
+
+lines that describe the tasks. Each line has two integers a
+
+and d
+
+(1≤a,d≤106
+
+): the duration and deadline of the task.
+
+
+
+Output
+
+Print one integer: the maximum reward.
+
+
+
+Examples
+
+InputCopy
+
+3
+
+6 10
+
+8 15
+
+5 12
+
+OutputCopy
+
+2
+
+InputCopy
+
+2
+
+2 2
+
+1 10
+
+OutputCopy
+
+8
+
+
+
+
+
+Co
+
+1. How a Pro Reads It
+Given: n tasks (n up to 200000), each with duration a and deadline d (1 to 10^6). You start at time 0, do tasks one by one with no gaps, and must do every task.
+
+Asked: Maximize the sum of d - f across all tasks, where f is the finishing time of that task.
+
+Key Clue: Notice that every deadline d is added to the total reward no matter what order you use (sum(d) - sum(f)). To make sum(d) - sum(f) as large as possible, you must make sum(f) (the sum of finishing times) as small as possible. Doing shorter tasks first keeps finishing times small for all remaining tasks—sort by duration a ascending (Shortest Job First). Use long long because finishing times and sums can exceed 2 * 10^9.
+
+2. Simple Approach
+Read all n tasks (duration a, deadline d).
+
+Sort the tasks in ascending order of duration a.
+
+Keep current_time = 0 and total_reward = 0.
+
+For each task (a, d):
+
+Add a to current_time (this is the task's finishing time f).
+
+Add d - current_time to total_reward (can be negative, and that's allowed).
+
+Print total_reward.
+
+3. Input & Output
+Input: First line has n. Next n lines each have two integers a (duration) and d (deadline).
+
+Output: A single integer—the maximum possible total reward sum(d - f).
+
+4. C++ Code
+C++
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    cin >> n;
+
+    vector<pair<long long, long long>> tasks(n);
+    for (int i = 0; i < n; i++) {
+        long long a, d;
+        cin >> a >> d;
+        tasks[i] = {a, d};
+    }
+
+    sort(tasks.begin(), tasks.end());
+
+    long long current_time = 0;
+    long long total_reward = 0;
+
+    for (const auto& t : tasks) {
+        long long a = t.first;
+        long long d = t.second;
+        current_time += a;
+        total_reward += d - current_time;
+    }
+
+    cout << total_reward << "\n";
+
+    return 0;
+}
+5. Practice Links & Needed Tweaks
+Exact & Related Problems: Tasks and Deadlines on CSES and GeeksforGeeks CSES Solutions - Tasks and Deadlines.   
+GeeksforGeeks
+
+Changes Needed for CSES: None—the code above matches the exact input/output format of CSES 1630 and can be pasted directly.
+
+Changes Needed for GeeksforGeeks: Wrap the sorting and reward loop inside GeeksforGeeks's function signature if using a function-only editor instead of full main().
+
+Want a step-by-step trace of the first sample input?
+
+Yes
+C. Again MST
+
+time limit per test1 second
+
+memory limit per test256 megabytes
+
+You are given a bidirectional weighted graph with N
+
+nodes and M
+
+edges. The nodes are numbered from 1
+
+to N
+
+. The graph contains no self-loops or multiple edges.
+
+
+
+Your task is to find the total cost of the second-best Minimum Spanning Tree. If no such tree exists, print −1
+
+.
+
+
+
+Note: The second-best MST must have a total weight strictly greater than that of the best (minimum) MST.
+
+
+
+Input
+
+The first line contains four integers N,M(2≤N≤103,1≤M≤2×103)
+
+— the number of vertices, total number of edges.
+
+
+
+The next M
+
+lines will contain three integers ui,vi,wi(1≤ui,vi≤N,1≤wi≤106)
+
+— there is an edge between the node ui
+
+and the node vi
+
+with a weight wi
+
+.
+
+
+
+Output
+
+Output the total cost of the second-best Minimum Spanning Tree. If no such tree exists, print −1
+
+.
+
+
+
+Examples
+
+InputCopy
+
+6 7
+
+1 2 1
+
+2 3 2
+
+3 1 3
+
+1 4 5
+
+4 5 4
+
+5 6 5
+
+6 4 5
+
+OutputCopy
+
+18
+
+InputCopy
+
+5 5
+
+1 2 3
+
+2 3 4
+
+3 4 5
+
+4 5 1
+
+5 1 2
+
+OutputCopy
+
+11
+
+
+
+
+
+Code
+
+1. How a Pro Reads It
+Given: An undirected simple weighted graph with N nodes (1 to N) and M edges (ui, vi, wi) (N up to 1000, M up to 2000, wi up to 10^6).
+
+Asked: The minimum total weight of a spanning tree that is strictly greater (>) than the best Minimum Spanning Tree weight. Print -1 if no such spanning tree exists.
+
+Key Clue: Since N is at most 1000 and M is at most 2000, removing one edge from the first MST at a time and running Kruskal's again takes at most (N - 1) * M steps (~2 * 10^6 operations), easily within 1 second. Remember the strict inequality cost > mst_cost: ties don't count as strictly greater. Use long long for weights and totals.
+
+2. Simple Approach
+Sort all M edges by weight ascending.
+
+Run Kruskal's once to build a first MST, record its mst_cost, and store the indices of the edges used in it.
+
+For each edge index skip_id used in that MST:
+
+Run Kruskal's again ignoring skip_id.
+
+If N - 1 edges are connected and cur_cost > mst_cost, update best_second = min(best_second, cur_cost).
+
+Output best_second if found, otherwise -1.
+
+3. Input & Output
+Input: First line has N and M. Next M lines each have three integers u, v, and w (edge endpoints and weight).
+
+Output: A single integer—the smallest spanning tree weight strictly greater than the best MST weight, or -1 if none exists.
+
+4. C++ Code
+C++
+#include <bits/stdc++.h>
+using namespace std;
+
+struct Edge {
+    int u, v;
+    long long w;
+    bool operator<(const Edge& other) const {
+        return w < other.w;
+    }
+};
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n, m;
+    cin >> n >> m;
+
+    vector<Edge> edges(m);
+    for (int i = 0; i < m; i++) {
+        cin >> edges[i].u >> edges[i].v >> edges[i].w;
+    }
+
+    sort(edges.begin(), edges.end());
+
+    auto kruskal = [&](int forbidden_idx, vector<int>* used_indices, long long& total_w, int& edge_cnt) {
+        vector<int> parent(n + 1), sz(n + 1, 1);
+        for (int i = 1; i <= n; i++) parent[i] = i;
+
+        auto find_root = [&](auto& self, int x) -> int {
+            if (parent[x] == x) return x;
+            return parent[x] = self(self, parent[x]);
+        };
+
+        total_w = 0;
+        edge_cnt = 0;
+
+        for (int i = 0; i < m; i++) {
+            if (i == forbidden_idx) continue;
+            int ru = find_root(find_root, edges[i].u);
+            int rv = find_root(find_root, edges[i].v);
+            if (ru != rv) {
+                if (sz[ru] < sz[rv]) swap(ru, rv);
+                parent[rv] = ru;
+                sz[ru] += sz[rv];
+                total_w += edges[i].w;
+                edge_cnt++;
+                if (used_indices != nullptr) {
+                    used_indices->push_back(i);
+                }
+                if (edge_cnt == n - 1) break;
+            }
+        }
+    };
+
+    long long mst_cost = 0;
+    int mst_edges = 0;
+    vector<int> mst_indices;
+    kruskal(-1, &mst_indices, mst_cost, mst_edges);
+
+    if (mst_edges != n - 1) {
+        cout << -1 << "\n";
+        return 0;
+    }
+
+    const long long INF = LLONG_MAX;
+    long long second_mst = INF;
+
+    for (int idx : mst_indices) {
+        long long cur_cost = 0;
+        int cur_edges = 0;
+        kruskal(idx, nullptr, cur_cost, cur_edges);
+        if (cur_edges == n - 1 && cur_cost > mst_cost) {
+            second_mst = min(second_mst, cur_cost);
+        }
+    }
+
+    if (second_mst == INF) {
+        cout << -1 << "\n";
+    } else {
+        cout << second_mst << "\n";
+    }
+
+    return 0;
+}
+5. Practice Links & Needed Tweaks
+Related Problems & Guides: Second Best Minimum Spanning Tree on GeeksforGeeks and GeeksforGeeks Second Best MST Article (see also CP-Algorithms Second Best MST).
+
+Changes Needed for GeeksforGeeks Second Best Minimum Spanning Tree:
+
+Adapt into GeeksforGeeks's function taking V and edges[][] with 0-indexed nodes (0 to V - 1) instead of reading from cin.
+
+Set n = V, copy edges[i][0], edges[i][1], edges[i][2], initialize parent[i] = i for 0 <= i < n, and return (second_mst == INF ? -1 : (int)second_mst); instead of printing.
+
+Want a step-by-step trace of sample 2 to see how 11 is found?
+
+Yes
+403693750 Dec/26/2026 16:27 Wrong answer on test 41
+
+1. How a Pro Reads It
+What Happened (WA on test 41): Deleting one edge at a time from a single MST and re-running Kruskal's only explores certain greedy reconnections. When a graph has multiple MSTs of equal minimum weight or special tie-breaking paths, deleting one edge from one MST can miss the true swap that produces the smallest spanning tree with weight strictly greater (>) than mst_cost.
+
+Better Pro Rule: Any spanning tree different from an MST T comes from adding a non-MST edge (u, v, w) to T and removing the heaviest edge on the path between u and v inside T. That changes total weight from mst_cost to mst_cost + w - max_on_path(u, v).
+
+Constraint Check: With N <= 1000, running a simple traversal from each node 1..N on the MST (N - 1 edges) takes O(N^2) (~10^6 steps), which easily passes in 1 second and never misses a valid swap.
+
+2. Simple Approach
+Sort all edges by weight ascending and build one MST using Kruskal's. Record mst_cost, mark which edges are in the MST, and build an adjacency list of just those N - 1 MST edges. If fewer than N - 1 edges are in the MST, print -1.
+
+For each starting node s from 1 to N, run a BFS/DFS on the MST to compute max_path[s][v]—the largest edge weight on the unique MST path from s to v.
+
+Loop over every edge (u, v, w) in the graph:
+
+If w > max_path[u][v], compute candidate cost mst_cost + w - max_path[u][v] and update the minimum answer ans.
+
+Print ans if found; otherwise print -1.
+
+3. Input & Output
+Input: First line has N and M. Next M lines each have three integers u, v, and w.
+
+Output: A single integer—the minimum spanning tree total cost strictly greater than the best MST cost, or -1 if no such tree exists.
+
+4. C++ Code
+C++
+#include <bits/stdc++.h>
+using namespace std;
+
+struct Edge {
+    int u, v;
+    long long w;
+    bool operator<(const Edge& other) const {
+        return w < other.w;
+    }
+};
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n, m;
+    cin >> n >> m;
+
+    vector<Edge> edges(m);
+    for (int i = 0; i < m; i++) {
+        cin >> edges[i].u >> edges[i].v >> edges[i].w;
+    }
+
+    sort(edges.begin(), edges.end());
+
+    vector<int> parent(n + 1), sz(n + 1, 1);
+    for (int i = 1; i <= n; i++) parent[i] = i;
+
+    auto find_set = [&](auto& self, int x) -> int {
+        if (parent[x] == x) return x;
+        return parent[x] = self(self, parent[x]);
+    };
+
+    vector<vector<pair<int, long long>>> tree(n + 1);
+    vector<bool> in_mst(m, false);
+    long long mst_cost = 0;
+    int mst_edges = 0;
+
+    for (int i = 0; i < m; i++) {
+        int ru = find_set(find_set, edges[i].u);
+        int rv = find_set(find_set, edges[i].v);
+        if (ru != rv) {
+            if (sz[ru] < sz[rv]) swap(ru, rv);
+            parent[rv] = ru;
+            sz[ru] += sz[rv];
+            mst_cost += edges[i].w;
+            mst_edges++;
+            in_mst[i] = true;
+            tree[edges[i].u].push_back({edges[i].v, edges[i].w});
+            tree[edges[i].v].push_back({edges[i].u, edges[i].w});
+            if (mst_edges == n - 1) break;
+        }
+    }
+
+    if (mst_edges != n - 1) {
+        cout << -1 << "\n";
+        return 0;
+    }
+
+    vector<vector<long long>> max_path(n + 1, vector<long long>(n + 1, 0));
+
+    for (int start = 1; start <= n; start++) {
+        vector<bool> visited(n + 1, false);
+        queue<int> q;
+        visited[start] = true;
+        q.push(start);
+
+        while (!q.empty()) {
+            int cur = q.front();
+            q.pop();
+            for (const auto& nxt : tree[cur]) {
+                int to = nxt.first;
+                long long weight = nxt.second;
+                if (!visited[to]) {
+                    visited[to] = true;
+                    max_path[start][to] = max(max_path[start][cur], weight);
+                    q.push(to);
+                }
+            }
+        }
+    }
+
+    const long long INF = LLONG_MAX;
+    long long ans = INF;
+
+    for (int i = 0; i < m; i++) {
+        if (in_mst[i]) continue;
+        int u = edges[i].u;
+        int v = edges[i].v;
+        long long w = edges[i].w;
+        if (w > max_path[u][v]) {
+            long long cand = mst_cost + w - max_path[u][v];
+            if (cand > mst_cost) {
+                ans = min(ans, cand);
+            }
+        }
+    }
+
+    if (ans == INF) {
+        cout << -1 << "\n";
+    } else {
+        cout << ans << "\n";
+    }
+
+    return 0;
+}
+5. Practice Links & Needed Tweaks
+Related Problems & Guides: Second Best Minimum Spanning Tree on GeeksforGeeks and GeeksforGeeks Second Best MST Article (see also CP-Algorithms Second Best MST).
+
+Changes Needed for GeeksforGeeks Second Best Minimum Spanning Tree:
+
+Adapt into GeeksforGeeks's function taking V and edges[][] with 0-indexed nodes (0 to V - 1) instead of reading from cin.
+
+Set n = V, populate edges from edges[i][0], edges[i][1], edges[i][2], loop nodes 0 <= i < n, and return (ans == INF ? -1 : (int)ans);.
+
+Want a small example showing why single-edge removal can miss a swap?
+
+Yes
+again c wrong ans
+
+1. How a Pro Reads It
+Why the Previous Swap Check Can Still Miss: When a graph has equal-weight edges (w1 == w2) or multiple valid MSTs, checking only w > max_path[u][v] on one chosen MST can miss a valid replacement edge when w == max_path[u][v] on this tree but a different edge on the cycle can be removed instead (or when a non-MST spanning tree is formed directly).
+
+Cleaner, Foolproof Way (N <= 1000, M <= 2000): Instead of guessing single swaps or relying on tie-breaking inside one MST, use a two-step MST check or test swapping every non-MST edge (u, v, w) against every edge along the u-v path in the MST (cand = mst_cost + w - edge_weight, keeping any cand > mst_cost). Even better: if we remove each edge e of the MST one by one and allow any edge with weight >= e.weight (or simply test all M edges as candidates to add and every edge on the u-v MST path as candidates to remove, keeping cand > mst_cost), we cover every valid single-edge replacement on that MST without dropping w == max_path[u][v] cases.
+
+2. Simple Approach
+Sort all edges by weight ascending and build an MST using Kruskal's. Record mst_cost and the N - 1 MST edges. If fewer than N - 1 edges connect, print -1.
+
+For each non-MST edge (u, v, w):
+
+Walk the unique path from u to v in the MST.
+
+For every edge e_path on that u-v path, compute cand = mst_cost + w - e_path.weight.
+
+If cand > mst_cost, update ans = min(ans, cand).
+
+Print ans if found; otherwise print -1.
+
+3. Input & Output
+Input: First line has N and M. Next M lines each have three integers u, v, and w.
+
+Output: A single integer—the minimum spanning tree weight strictly greater than the best MST weight, or -1 if none exists.
+
+4. C++ Code
+C++
+#include <bits/stdc++.h>
+using namespace std;
+
+struct Edge {
+    int u, v;
+    long long w;
+    bool operator<(const Edge& other) const {
+        return w < other.w;
+    }
+};
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n, m;
+    cin >> n >> m;
+
+    vector<Edge> edges(m);
+    for (int i = 0; i < m; i++) {
+        cin >> edges[i].u >> edges[i].v >> edges[i].w;
+    }
+
+    sort(edges.begin(), edges.end());
+
+    vector<int> parent(n + 1), sz(n + 1, 1);
+    for (int i = 1; i <= n; i++) parent[i] = i;
+
+    auto find_set = [&](auto& self, int x) -> int {
+        if (parent[x] == x) return x;
+        return parent[x] = self(self, parent[x]);
+    };
+
+    vector<vector<pair<int, long long>>> adj(n + 1);
+    vector<bool> in_mst(m, false);
+    long long mst_cost = 0;
+    int mst_edges = 0;
+
+    for (int i = 0; i < m; i++) {
+        int ru = find_set(find_set, edges[i].u);
+        int rv = find_set(find_set, edges[i].v);
+        if (ru != rv) {
+            if (sz[ru] < sz[rv]) swap(ru, rv);
+            parent[rv] = ru;
+            sz[ru] += sz[rv];
+            mst_cost += edges[i].w;
+            mst_edges++;
+            in_mst[i] = true;
+            adj[edges[i].u].push_back({edges[i].v, edges[i].w});
+            adj[edges[i].v].push_back({edges[i].u, edges[i].w});
+            if (mst_edges == n - 1) break;
+        }
+    }
+
+    if (mst_edges != n - 1) {
+        cout << -1 << "\n";
+        return 0;
+    }
+
+    const long long INF = LLONG_MAX;
+    long long ans = INF;
+
+    for (int i = 0; i < m; i++) {
+        if (in_mst[i]) continue;
+        int start = edges[i].u;
+        int target = edges[i].v;
+        long long add_w = edges[i].w;
+
+        vector<int> par(n + 1, -1);
+        vector<long long> par_w(n + 1, 0);
+        queue<int> q;
+        par[start] = 0;
+        q.push(start);
+
+        while (!q.empty() && par[target] == -1) {
+            int cur = q.front();
+            q.pop();
+            for (const auto& nxt : adj[cur]) {
+                int to = nxt.first;
+                long long w = nxt.second;
+                if (par[to] == -1) {
+                    par[to] = cur;
+                    par_w[to] = w;
+                    q.push(to);
+                }
+            }
+        }
+
+        int cur = target;
+        while (cur != start && cur > 0) {
+            long long cand = mst_cost + add_w - par_w[cur];
+            if (cand > mst_cost) {
+                ans = min(ans, cand);
+            }
+            cur = par[cur];
+        }
+    }
+
+    if (ans == INF) {
+        cout << -1 << "\n";
+    } else {
+        cout << ans << "\n";
+    }
+
+    return 0;
+}
+5. Practice Links & Needed Tweaks
+Related Problems & Guides: Second Best Minimum Spanning Tree on GeeksforGeeks and Second Best Minimum Spanning Tree Practice on GeeksforGeeks.
+
+Changes Needed for GeeksforGeeks:
+
+Replace cin/cout reading with the function parameters V and edges[][] using 0-indexed nodes (0 to V - 1).
+
+Set n = V, initialize parent and par arrays of size n (0 to n - 1), and return (ans == INF ? -1 : (int)ans);.
+
+Want a small example showing why w == max_path needed checking other path edges?
