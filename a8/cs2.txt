@@ -1,0 +1,2224 @@
+MY 12-MONTH CYBERSECURITY ROADMAP
+
+Final goal: Become employable as a Junior Application Security Engineer / Web Application Penetration Tester, with additional AI security skills, and pursue international employment with relocation sponsorship.
+
+Learning style: YouTube-first, practical projects, hands-on labs, minimal textbook reading.
+
+Daily commitment: 4–5 hours, ideally 6 days per week.
+
+PHASE 1 — IT FOUNDATIONS (MONTHS 1–2)
+1. Computer Networking
+
+Learn:
+
+OSI and TCP/IP models
+IP addressing and subnetting
+DNS, DHCP
+TCP vs UDP
+HTTP and HTTPS
+Ports, proxies and firewalls
+Client-server architecture
+
+YouTube:
+
+Professor Messer: https://www.youtube.com/@professormesser
+NetworkChuck: https://www.youtube.com/@NetworkChuck
+freeCodeCamp: https://www.youtube.com/@freecodecamp
+2. Linux
+
+Learn:
+
+Linux filesystem
+Terminal commands
+Permissions and users
+Processes and services
+SSH
+Bash fundamentals
+
+YouTube:
+
+Learn Linux TV: https://www.youtube.com/@LearnLinuxTV
+NetworkChuck: https://www.youtube.com/@NetworkChuck
+3. Python
+
+Learn:
+
+Python fundamentals
+Functions and data structures
+File handling
+JSON
+HTTP requests
+API interaction
+Basic automation
+
+YouTube:
+
+freeCodeCamp Python courses: https://www.youtube.com/@freecodecamp
+
+PROJECT: Build a Python HTTP response and security-header reporting utility for your own applications and authorized test environments.
+
+PHASE 2 — WEB DEVELOPMENT (MONTH 3)
+4. Understand how websites work
+
+Learn in this order:
+
+HTML
+CSS
+JavaScript
+Frontend vs backend
+REST APIs
+JSON
+Authentication
+Sessions and cookies
+SQL and databases
+Basic backend development
+
+YouTube:
+
+Traversy Media: https://www.youtube.com/@TraversyMedia
+freeCodeCamp: https://www.youtube.com/@freecodecamp
+Fireship: https://www.youtube.com/@Fireship
+
+PROJECTS:
+
+Build a login and registration application.
+Build a simple e-commerce application.
+Build a REST API with user and administrator roles.
+PHASE 3 — CYBERSECURITY FUNDAMENTALS (MONTH 4)
+5. Security fundamentals
+
+Learn:
+
+CIA triad
+Authentication vs authorization
+Encryption and hashing
+Common vulnerabilities
+Threat modeling
+Risk assessment
+Security controls
+OWASP
+Responsible disclosure
+
+YouTube:
+
+Professor Messer Security+: https://www.youtube.com/@professormesser
+The Cyber Mentor: https://www.youtube.com/@TheCyberMentor
+John Hammond: https://www.youtube.com/@_JohnHammond
+6. Burp Suite
+
+Learn:
+
+Proxy
+HTTP history
+Repeater
+Decoder
+Intruder fundamentals
+Request and response analysis
+
+YouTube:
+
+Official PortSwigger channel: https://www.youtube.com/@PortSwiggerTV
+
+PROJECT: Set up a local web application and learn how to inspect its HTTP traffic using Burp Suite.
+
+PHASE 4 — WEB APPLICATION SECURITY (MONTHS 5–7)
+7. OWASP Top 10
+
+Study:
+
+Broken access control
+Authentication failures
+Injection
+Cryptographic failures
+Security misconfiguration
+Insecure design
+SSRF
+Logging and monitoring failures
+
+Additional vulnerability topics:
+
+XSS
+CSRF
+IDOR
+SQL injection
+File upload security
+Business logic vulnerabilities
+Session security
+
+YouTube:
+
+PortSwigger: https://www.youtube.com/@PortSwiggerTV
+The Cyber Mentor: https://www.youtube.com/@TheCyberMentor
+John Hammond: https://www.youtube.com/@_JohnHammond
+
+PRACTICAL LEARNING:
+
+PortSwigger Web Security Academy: https://portswigger.net/web-security
+TryHackMe: https://tryhackme.com/
+OWASP Juice Shop: https://owasp.org/www-project-juice-shop/
+
+PROJECT: Conduct a complete security assessment of OWASP Juice Shop in your local lab.
+
+Document:
+
+Vulnerability category
+Root cause
+Evidence
+Security impact
+Recommended fix
+PHASE 5 — API SECURITY (MONTH 8)
+8. API security
+
+Learn:
+
+REST API security
+Authentication and authorization
+JWT security
+Broken Object Level Authorization
+Broken Function Level Authorization
+Rate limiting
+API key management
+GraphQL security
+Excessive data exposure
+
+YouTube:
+
+freeCodeCamp: https://www.youtube.com/@freecodecamp
+OWASP: https://www.youtube.com/@OWASPGLOBAL
+
+PROJECT: Build a REST API and create a professional security assessment covering authentication, authorization and data exposure.
+
+PHASE 6 — AI APPLICATION SECURITY (MONTH 9)
+9. OWASP LLM Top 10
+
+Learn:
+
+Prompt injection
+Sensitive information disclosure
+Insecure output handling
+Data and model poisoning
+Supply chain vulnerabilities
+Insecure plugin design
+Excessive agency
+Model denial of service
+Model theft
+
+Resources:
+
+OWASP: https://owasp.org/
+PortSwigger Web LLM attacks: https://portswigger.net/web-security/llm-attacks
+HackerOne: https://www.youtube.com/@HackerOne
+
+PROJECTS:
+
+AI chatbot security assessment.
+RAG application security assessment.
+AI agent permission and access-control assessment.
+
+Focus on protecting user data, enforcing permissions, and preventing unintended actions.
+
+PHASE 7 — BUG BOUNTY & PROFESSIONAL RESEARCH (MONTHS 10–11)
+10. Bug bounty methodology
+
+Learn:
+
+Vulnerability research methodology
+Asset scope and authorization
+Vulnerability validation
+Security impact assessment
+Responsible disclosure
+Professional report writing
+
+YouTube:
+
+NahamSec: https://www.youtube.com/@NahamSec
+HackerOne: https://www.youtube.com/@HackerOne
+Intigriti: https://www.youtube.com/@Intigriti
+John Hammond: https://www.youtube.com/@_JohnHammond
+
+PRACTICE:
+
+Hacker101: https://www.hacker101.com/
+HackerOne Hacktivity: https://hackerone.com/hacktivity
+
+IMPORTANT: Only test authorized assets and follow program scope and rules. Never perform unsolicited testing on random companies.
+
+PROJECT: Write 5–10 professional vulnerability reports based on your own authorized lab research.
+
+Each report should include:
+
+Title
+Vulnerability category
+Affected component
+Evidence
+Security impact
+Remediation
+PHASE 8 — PORTFOLIO & INTERNATIONAL JOB PREPARATION (MONTH 12)
+11. Build a GitHub portfolio
+
+Complete these five projects:
+
+PROJECT 1: Web application security assessment.
+
+PROJECT 2: REST API security assessment.
+
+PROJECT 3: AI chatbot security assessment.
+
+PROJECT 4: Python security automation utility.
+
+PROJECT 5: Professional vulnerability research reports.
+
+12. Prepare for interviews
+
+Learn:
+
+Web security fundamentals
+Networking fundamentals
+Linux
+Burp Suite
+OWASP vulnerabilities
+API security
+Secure coding
+Security reporting
+Technical communication
+13. Apply for these positions
+
+Primary:
+
+Junior Application Security Analyst
+Junior Web Application Penetration Tester
+Junior Security Consultant
+Vulnerability Assessment Analyst
+
+Secondary:
+
+Junior Product Security Engineer
+Security Analyst
+Junior API Security Engineer
+AI Application Security Analyst
+
+Target companies with international offices, graduate programmes, relocation opportunities and legitimate security hiring programmes.
+
+DAILY STUDY SCHEDULE
+90 minutes: YouTube learning.
+90 minutes: Hands-on labs.
+60 minutes: Projects.
+30 minutes: Revision and documentation.
+
+Every video topic must be followed by practical work.
+
+FINAL CAREER OBJECTIVE
+
+Become a technically capable application security professional who can:
+
+Understand how modern websites and APIs work.
+Identify and assess security weaknesses.
+Use Burp Suite and professional testing tools.
+Assess AI-powered applications.
+Write high-quality security reports.
+Communicate findings to developers.
+Demonstrate skills through a professional portfolio.
+
+Ultimate goal: Secure an international technology/security position with relocation sponsorship and build a career abroad.
+
+
+
+
+
+
+
+
+
+hey i wanna be a cyber security expert,I HAVE 1YEAR IN MY HAND....like ai made website has lots of vurnarability..i will catch them,email this to company and ask them to hire me..i know i need to practice real life with trytohackme website but I PREFER   YOUTUBE OUTLINE instead of go through doc as well as projects.SO GIMME YOUTUBE OUTLINE WITH PLAYLIST LINK...for example,if i were to learn ai..my outline would be-neural network and other theory playlist from blue brown playlist then andrew karpathey playlist for connecting in realworld,then mlops and ml specialization by andrew nag,,for specialization
+
+Bro, I actually like your strategy. You have a clear goal: become a cybersecurity professional in 1 year, build practical skills, find vulnerabilities in real-world websites, responsibly disclose them, and eventually get hired.
+
+But I want to change one thing in your approach:
+
+Don't become someone who simply finds vulnerabilities and emails random companies asking for jobs. Become someone who can demonstrate security skills through:
+
+A GitHub portfolio.
+
+Documented vulnerability research.
+
+Legal bug bounty or vulnerability disclosure reports.
+
+Realistic security projects.
+
+A professional security profile.
+
+That portfolio can help you get interviews for junior penetration tester, application security engineer, and security analyst positions.
+
+I'm going to structure this like your AI learning example: theory → practical understanding → real-world projects → specialization → job-ready portfolio.
+
+Your 1-year cybersecurity roadmap
+Target: 12 months YouTube-first learning
+
+My recommendation is to specialize in Web Application Security + API Security + AI Application Security.
+
+Why? Because you specifically mentioned AI-generated websites. Modern AI-powered applications still use web technologies, APIs, authentication, databases, and third-party integrations. Understanding those foundations will make you much better at assessing their security.
+
+Phase 1 — Computer science and IT foundations
+Month 1–2
+Don't skip this. You cannot properly understand a website vulnerability if you don't understand how the website communicates with its server.
+
+1. Computer networking
+Learn:
+
+TCP/IP and OSI models
+
+DNS, DHCP, IP addresses
+
+TCP vs UDP
+
+HTTP vs HTTPS
+
+Ports, proxies, firewalls
+
+How browsers communicate with servers
+
+YouTube resources:
+
+Computer Networking Full Course – freeCodeCamp
+
+Professor Messer – Network+ playlist
+
+NetworkChuck – CCNA playlist
+
+My recommendation: Professor Messer for structured theory, then NetworkChuck for visual explanations.
+
+2. Linux and command line
+Learn:
+
+Linux file systems
+
+Permissions
+
+Users and groups
+
+Bash commands
+
+Processes and services
+
+SSH
+
+Basic shell scripting
+
+YouTube resources:
+
+NetworkChuck
+
+freeCodeCamp Linux courses
+
+John Hammond – practical cybersecurity
+
+3. Python programming
+You don't need to become a software engineer, but you should be comfortable writing small programs.
+
+Learn:
+
+Variables, functions, loops
+
+Lists and dictionaries
+
+File handling
+
+Requests and JSON
+
+APIs
+
+Basic automation
+
+Main resource: freeCodeCamp – Python for Beginners
+
+Project: Build a Python program that reads HTTP response data from your own test application and summarizes status codes and response headers.
+
+Phase 2 — Web development and how websites work
+Month 3
+This is probably the most important foundation for your chosen specialization.
+
+You need to understand what you're testing.
+
+4. Web development fundamentals
+Learn in this order:
+
+HTML
+
+CSS
+
+JavaScript
+
+Client-side vs server-side
+
+REST APIs
+
+JSON
+
+Authentication and sessions
+
+Cookies and browser storage
+
+Databases and SQL
+
+Basic backend development
+
+YouTube resources:
+
+freeCodeCamp – full web development courses
+
+Traversy Media – web development
+
+Fireship – quick technical explanations
+
+Projects
+Build these three applications:
+
+A login and registration system.
+
+A simple e-commerce application.
+
+A REST API with user accounts and different permission levels.
+
+Don't just copy code. Understand how authentication, authorization, and data access work.
+
+Phase 3 — Cybersecurity fundamentals
+Month 4
+Now enter cybersecurity properly.
+
+5. Security theory
+Learn:
+
+CIA triad
+
+Authentication vs authorization
+
+Encryption vs hashing
+
+Common attack categories
+
+Vulnerability, threat and risk
+
+Security controls
+
+OWASP
+
+Threat modeling
+
+Responsible disclosure
+
+YouTube resources:
+
+Professor Messer – CompTIA Security+ SY0-701
+
+The Cyber Mentor
+
+John Hammond
+
+You don't need to memorize the entire Security+ syllabus. Focus on understanding the concepts.
+
+6. Learn Burp Suite
+BurpSuite : guide de prise en main d'un proxy web local
+ 
+Burp Suite: Repeater — TryHackMe Walkthrough | by IritT | Medium
+ 
+Reissuing requests with Burp Repeater - PortSwigger
+
+ 
+Burp Suite is one of the most important tools for web application security testing.
+
+Learn:
+
+Proxy
+
+HTTP history
+
+Repeater
+
+Decoder
+
+Intruder basics
+
+Request and response analysis
+
+YouTube: Official PortSwigger YouTube channel
+
+Project: Set up a local test website and use Burp Suite to understand how its browser requests and responses work.
+
+Phase 4 — Web application penetration testing
+Month 5–7
+OWASP Testing Guide: A Practical Pentester's Handbook | Vulnsy
+ 
+This is where you start becoming an actual web security tester.
+
+7. OWASP Top 10
+Study these vulnerability categories:
+
+Topic
+
+What you should understand
+
+Broken access control
+
+Users accessing unauthorized resources
+
+Cryptographic failures
+
+Weak protection of sensitive data
+
+Injection
+
+Unsafe handling of untrusted input
+
+Insecure design
+
+Missing security controls
+
+Security misconfiguration
+
+Incorrect application settings
+
+Authentication failures
+
+Weak identity verification
+
+SSRF
+
+Unsafe server-side requests
+
+Security logging failures
+
+Missing security visibility
+
+Also study XSS, CSRF, IDOR, SQL injection, file upload security, and API authorization.
+
+YouTube resources:
+
+Complete Web Penetration Testing – CyberSecurityGhost
+
+How to Become a Web App Pentester – The Cyber Mentor
+
+PortSwigger official channel
+
+My suggestion: use the CyberSecurityGhost course as an introduction, but don't treat watching it as proof of practical ability.
+
+8. Your practical learning platform
+A one million milestone for the Web Security Academy | Blog - PortSwigger
+ 
+PortSwigger Web Security Academy
+
+Highly recommended
+Free interactive web security labs with structured vulnerability topics.
+
+Open Web Security Academy
+TryHackMe (@tryhackme) on X
+ 
+TryHackMe
+
+Guided beginner rooms and practical security exercises.
+
+Open TryHackMe
+OWASP Juice Shop
+ 
+OWASP Juice Shop
+
+Practice identifying and understanding vulnerabilities in a deliberately insecure application.
+
+Open OWASP Juice Shop
+My rule: for every vulnerability you study, understand three things:
+
+Why does this vulnerability exist?
+
+How can a security tester safely identify it in an authorized lab?
+
+How should a developer fix it?
+
+That third question is what separates a good security researcher from someone who only knows how to use tools.
+
+Phase 5 — API security
+Month 8
+Don't stop at websites. Modern applications depend heavily on APIs.
+
+Learn:
+
+REST API security
+
+Broken Object Level Authorization (BOLA)
+
+Broken Function Level Authorization
+
+API authentication
+
+JWT security
+
+Rate limiting
+
+API key management
+
+GraphQL security
+
+Excessive data exposure
+
+YouTube courses:
+
+API Security Fundamentals – freeCodeCamp (2025)
+
+OWASP API Security Top 10 – freeCodeCamp
+
+Project: Build a small REST API with user and administrator roles. Create a security test plan that checks whether each role can access only its permitted resources.
+
+Phase 6 — AI application security
+Month 9
+This is your differentiator.
+
+You mentioned AI-generated websites. I would take that interest one step further and learn how to secure applications that integrate LLMs and AI agents.
+
+Architect defense-in-depth security for generative AI applications using the OWASP Top 10 for LLMs - Robotic Content
+ 
+Prompt injection attacks: What are they and how to defend against them — WorkOS
+ 
+Designing a Secure, Production-Grade GenAI Reference Architecture | by Uchit | Jan, 2026 | Medium
+
+ 
+9. Learn the OWASP LLM Top 10
+Topics to understand:
+
+Prompt injection
+
+Sensitive information disclosure
+
+Insecure output handling
+
+Training data poisoning
+
+Supply chain vulnerabilities
+
+Insecure plugin design
+
+Excessive agency
+
+Model denial of service
+
+Model theft
+
+Use the OWASP LLM Top 10 as your syllabus. Its risks cover exactly the kinds of security issues that can arise in AI-powered applications. 
+
+OWASP Foundation
++1
+
+YouTube resources
+OWASP LLM Top 10 – DevSecCon
+
+OWASP Top 10 Risks for LLMs – Ashish Rajan
+
+AWS – Building Secure Generative AI Applications
+
+Projects
+Build these in your own lab:
+
+AI chatbot security assessment: assess whether the application protects private conversation data.
+
+RAG security assessment: evaluate whether document permissions are enforced during retrieval.
+
+AI agent security assessment: review whether tools and actions have appropriate permissions.
+
+AI application security checklist: create a reusable checklist for developers.
+
+Important: Learn to assess both traditional web vulnerabilities and AI-specific security weaknesses. An AI chatbot can have ordinary authentication, API, and access-control vulnerabilities too.
+
+Phase 7 — Bug bounty and professional vulnerability research
+Month 10–11
+Now transition from learning vulnerabilities to learning how professional security researchers work.
+
+10. Study Hacker101
+HackerOne - Desktop App for Mac, Windows (PC) - WebCatalog
+ 
+Hacker101
+
+Free video lessons, CTF exercises, and reporting guidance.
+
+Start with Hacker101's Newcomers Playlist
+Hacker101 specifically recommends its Newcomers Playlist, Burp Suite fundamentals, and report-writing guidance for beginners. 
+
+Hacker101
++1
+
+Also explore:
+
+HackerOne YouTube
+
+HackerOne disclosed vulnerability reports
+
+Intigriti YouTube
+
+11. Learn professional reporting
+A good vulnerability report should contain:
+
+Vulnerability title.
+
+Affected asset and endpoint.
+
+Vulnerability category.
+
+Clear explanation.
+
+Reproducible evidence from an authorized test.
+
+Security impact.
+
+Suggested remediation.
+
+One important career lesson:
+
+Don't email random companies with unverified vulnerabilities.
+
+Instead:
+
+Find companies with public vulnerability disclosure policies.
+
+Read their scope and testing rules.
+
+Only test authorized assets.
+
+Avoid accessing real customer information.
+
+Don't disrupt services or perform destructive testing.
+
+Submit findings through the company's designated channel.
+
+A company doesn't owe you a job or payment for a vulnerability report. Keep the job application separate from responsible disclosure.
+
+Phase 8 — Portfolio and job preparation
+Month 12
+This final month should be about proving what you've learned.
+
+Build a GitHub portfolio containing these five projects:
+
+Your cybersecurity portfolio
+
+Project 1 — Web vulnerability assessment
+
+Assess OWASP Juice Shop in your local lab. Document findings and fixes.
+
+Project 2 — API security assessment
+
+Create a sample API and document authorization and authentication weaknesses.
+
+Project 3 — AI chatbot security assessment
+
+Build a simple chatbot and document its security controls and weaknesses.
+
+Project 4 — Security automation
+
+Write a Python tool to summarize security headers and basic HTTP configuration for authorized test sites.
+
+Project 5 — Professional security reports
+
+Write 5–10 polished reports based on your own lab findings.
+
+Job titles to target
+Junior Penetration Tester
+
+Junior Application Security Analyst
+
+Vulnerability Assessment Analyst
+
+Security Analyst
+
+Junior Product Security Engineer
+
+Application Security Intern
+
+Don't limit yourself to bug bounty hunting. A paid security job is a more reliable career target than expecting bounty earnings within your first year.
+
+Your complete 12-month schedule
+Here is how I'd divide your time:
+
+Months
+
+Main focus
+
+Expected outcome
+
+1–2
+
+Networking, Linux, Python
+
+IT foundations
+
+3
+
+Web development
+
+Understand websites
+
+4
+
+Security fundamentals, Burp
+
+Security foundation
+
+5–7
+
+Web pentesting, OWASP
+
+Web security skills
+
+8
+
+API security
+
+API assessment skills
+
+9
+
+AI application security
+
+AI security specialization
+
+10–11
+
+Bug bounty, reporting
+
+Professional research practice
+
+12
+
+Portfolio, interviews
+
+Job applications
+
+How to study every day
+Assuming you can dedicate 4 hours daily:
+
+4 hours/day
+YouTube learning
+
+90 min
+
+Hands-on labs
+
+90 min
+
+Projects
+
+45 min
+
+Revision and notes
+
+15 min
+
+One rule: don't watch 10 hours of hacking videos without actually practicing. Every topic should have a corresponding lab or project.
+
+The 5 resources I would prioritize
+If you get overwhelmed by all those links, these are your core resources:
+
+Professor Messer - Desktop App - Mac, Windows - WebCatalog
+ 
+1. Professor Messer
+
+Networking and security theory.
+
+YouTube channel
+Cybersecurity Training | The Cyber Mentor
+ 
+2. The Cyber Mentor
+
+Practical penetration testing.
+
+YouTube channel
+Making desync attacks easy with TRACE | PortSwigger Research
+ 
+3. PortSwigger
+
+Web security and Burp Suite.
+
+YouTube · Free labs
+
+Cybersecurity YouTube Channels for Learners & Pros
+ 
+4. John Hammond
+
+Practical security demonstrations and CTFs.
+
+YouTube channel
+HackerOne Logo & Brand Assets (SVG, PNG and vector) - Brandfetch
+ 
+5. HackerOne
+
+Bug bounty skills and professional reporting.
+
+YouTube · Hacker101
+
+My final advice
+I want you to understand something: one year is enough to build a serious foundation and potentially become employable for an entry-level security role, but it doesn't guarantee expert-level skills.
+
+Your strongest strategy is:
+
+60% Web Application Security
+
+20% API Security
+
+10% AI Application Security
+
+10% Reporting, communication and career development
+
+Don't try to master every cybersecurity domain. Become exceptionally good at one area, then expand.
+
+Three questions so I can refine this roadmap
+1. What's your current technical level?
+
+
+Beginner — basic computer usage
+
+Intermediate — know programming/web development
+
+Advanced — know Linux, networking and programming
+2. How many hours can you study daily?
+
+
+2 hours
+
+4 hours
+
+6 hours
+
+8+ hours
+3. What's your primary career target?
+
+
+Web penetration tester / bug bounty hunter
+
+Application security engineer
+
+AI security researcher
+
+General cybersecurity job
+I can then turn this into a much more detailed month-by-month curriculum with exact video playlists, watching order, projects, and milestones, rather than leaving you with a collection of random cybersecurity channels.
+
+
+how is-I love the ambition and the 1-year runway—catching real web vulnerabilities and showing proof to companies is a sharp angle, much like pairing 3Blue1Brown intuition with Andrej Karpathy's hands-on builds in AI.First, two quick reality checks so your year goes toward getting hired instead of getting blocked or ignored:Legal & scope first: Never test a random company's website without explicit authorization or an active bug bounty program. Unsolicited testing can cross legal lines; stick to authorized targets, bug bounty scopes, and safe practice labs (TryHackMe, Hack The Box, PortSwigger)."Expert" in 1 year: One year is plenty of time to become a capable junior web application pentester / bug bounty hunter with a strong portfolio, not a seasoned veteran—so treat web apps, Burp Suite, and clear vulnerability reports as your main track.Verified YouTube Playlists & Courses From SearchCareer & Roadmap Playlist: Cyber Security Career Roadmap Series (CTRL+ALT+DEFEND) — covers career paths, portfolios, and interviews.Networking Playlist: Networking Tutorials (Cybersecurity Explained) (Dan Hyper) — covers networking essentials and packet/network setup for security.Linux Playlist: Linux for Cyber Security (Getyr_Cybersce) — sequential beginner videos on Linux fundamentals for security.Bug Bounty & Web Security Playlist: PRACTICAL BUG BOUNTY HUNTING — FULL COURSE (Cyber Mind Space) — walks through web fundamentals, recon, access control, authentication, and Burp Suite.Bug Bounty Roadmap Video: How to Become a Top Bug Bounty Hunter in 2026 (NahamSec) — useful strategy context alongside hands-on labs.(Note: Most of the other strong creators mentioned in search results—like The Cyber Mentor, John Hammond, IppSec, LiveOverflow, and Burp Suite / networking full-course videos—appeared as individual videos or channel recommendations rather than dedicated playlist URLs in the retrieved results.)   1-Year Study & Project Sequence1.Build Networking and Linux Foundations:Months 1–2 · Pair every video with a terminal or TryHackMe lab.Learn IP addressing, DNS, HTTP/HTTPS, and the OSI model using Networking Tutorials (Cybersecurity Explained), and get comfortable in the shell with Linux for Cyber Security.2.Learn Web App Mechanics and Intercept Traffic:Months 3–5 · Focus on how web apps break.Understand how frontends, APIs, sessions, and authentication work, then practice intercepting and inspecting requests using PRACTICAL BUG BOUNTY HUNTING — FULL COURSE and hands-on web labs.3.Hunt Authorized Targets and Write Clean Reports:Months 6–9 · Build proof instead of cold-emailing blind flaws.Practice finding common web bugs (like broken access control, authentication flaws, and injection) inside authorized labs and bug bounty programs. Document reproduction steps, business impact, and fixes—companies hire people who write clear, actionable reports.4.Package a Portfolio and Pitch Roles:Months 10–12 · Align with hiring workflows.Use Cyber Security Career Roadmap Series to shape your writeups, lab completions, and interview prep into a portfolio you can link when applying for junior security or appsec roles.
+
+Honestly? I like this version better as a career strategy than a generic cybersecurity roadmap. It's more focused, realistic, and aligned with your original idea.
+
+I'd give it an 8.5/10.
+
+The biggest improvement is that it focuses on becoming a web application security specialist rather than trying to learn all of cybersecurity in 12 months.
+
+However, I'd make a few changes before committing an entire year to it.
+
+What I agree with
+Legal authorization first: Absolutely correct. Only test assets explicitly included in a bug bounty program or where you have written authorization.
+
+One-year specialization: Web application penetration testing is a much more realistic target than becoming an all-round cybersecurity expert.
+
+Learn by building: You need labs, projects, and reports alongside videos.
+
+Portfolio over certificates: Demonstrable skills and quality reports are valuable when applying for junior roles.
+
+What I'd change in your proposed roadmap
+1. Don't rely on those five YouTube playlists alone
+The proposed creators are worth investigating, but I wouldn't make them the backbone until you've verified the actual playlist contents, sequence, and quality.
+
+I particularly recommend adding these two resources:
+
+A one million milestone for the Web Security Academy | Blog - PortSwigger
+ 
+PortSwigger Web Security Academy
+
+Essential
+This should be your practical curriculum, not just an optional resource.
+
+Structured learning paths · All vulnerability topics
+
+NahamSec | GreyDot Media
+ 
+NahamSec
+
+Learn how experienced bug bounty hunters approach research, methodology, and career development.
+
+2026 bug bounty roadmap video · YouTube channel
+
+2. Change the order slightly
+I would use this sequence:
+
+Period
+
+What to learn
+
+Months 1–2
+
+Networking, Linux, Python
+
+Month 3
+
+HTML, JavaScript, HTTP, APIs
+
+Month 4
+
+Security fundamentals and Burp Suite
+
+Months 5–6
+
+SQLi, XSS, authentication, access control
+
+Month 7
+
+SSRF, file uploads, business logic
+
+Month 8
+
+API security
+
+Month 9
+
+AI/LLM application security
+
+Months 10–11
+
+Authorized bug bounty practice
+
+Month 12
+
+Portfolio and job applications
+
+One important addition: don't leave practical work until month 6. Start PortSwigger labs as soon as you understand HTTP and Burp Suite.
+
+3. Don't neglect AI security
+Your interest in AI-generated websites could become a useful specialization.
+
+PortSwigger now has dedicated learning material on Web LLM attacks and other modern application vulnerabilities. 
+
+Web Security Academy - PortSwigger
++1
+
+I'd make AI security your secondary specialization after establishing strong web application security fundamentals.
+
+My verdict
+Recommended direction
+Your best career path is:
+
+Networking → Linux → Web development → Web security → Burp Suite → OWASP → API security → AI security → Bug bounty → Portfolio.
+
+That's the roadmap I'd commit to for the next year.
+
+And one last thing: your goal shouldn't be to find 100 vulnerabilities. It should be to understand 20 vulnerability classes deeply enough to identify, validate, explain, and help fix them.
+
+That's a much stronger hiring signal.
+
+
+now give me final outline for one year inside a single block to copy paste and at the end.,tell me.as i m not getting any remote job after following that ai outline with rag,memory rag ,langgraph type projects...should i shift to this new outline in security or stay in ai field..ultimate goal is get a good job in international market startup is fine but must have to be a job i need to go n stay in foreign country for
+
+My honest recommendation: don't abandon AI yet, but seriously consider adding cybersecurity.
+I'm going to separate two things because your ultimate goal changes the decision:
+
+Becoming technically skilled.
+
+Getting an international job that sponsors relocation so you can live abroad.
+
+Those are not the same challenge.
+
+You already invested time in AI: RAG, Memory RAG, LangGraph, and practical projects. Not getting a remote job doesn't automatically mean your AI skills are worthless.
+
+Also, remote jobs and international relocation jobs are different markets. A company may reject an overseas remote applicant because of employment regulations, time zones, or competition, even when that applicant has good technical skills.
+
+My initial recommendation is to avoid throwing away your AI experience. Build on it with a security specialization rather than restarting from zero.
+
+What the job market actually tells us
+I checked current workforce research, and there are some important findings:
+
+The UK's 2026 cybersecurity labour-market report found that only 16% of core cybersecurity job postings were open to applicants with less than one year of experience. Remote postings also declined to 16% in 2025. 
+
+GOV.UK
++1
+
+The same report identifies demand for penetration testing, secure software development, automation, and AI-related security skills. 
+
+GOV.UK
+
+ISC2's 2026 research highlights AI, cloud security, and security operations as important cybersecurity skills needs. 
+
+isc2.org
++1
+
+This tells me something important: cybersecurity isn't a shortcut to an international job. Junior cybersecurity hiring can be difficult too.
+
+And AI isn't dead. The opportunity is increasingly in people who can build, deploy, integrate, and secure production AI systems.
+
+Your final copy-paste roadmap
+I've designed this as a focused web security curriculum, while preserving your AI advantage.
+
+My 12-Month Roadmap — Web, API & AI Application Security
+
+
+MY 12-MONTH CYBERSECURITY ROADMAP
+Final goal: Become employable as a Junior Application Security Engineer / Web Application Penetration Tester, with additional AI security skills, and pursue international employment with relocation sponsorship.
+
+Learning style: YouTube-first, practical projects, hands-on labs, minimal textbook reading.
+
+Daily commitment: 4–5 hours, ideally 6 days per week.
+
+PHASE 1 — IT FOUNDATIONS (MONTHS 1–2)
+1. Computer Networking
+Learn:
+
+OSI and TCP/IP models
+IP addressing and subnetting
+DNS, DHCP
+TCP vs UDP
+HTTP and HTTPS
+Ports, proxies and firewalls
+Client-server architecture
+YouTube:
+
+Professor Messer: https://www.youtube.com/@professormesser
+NetworkChuck: https://www.youtube.com/@NetworkChuck
+freeCodeCamp: https://www.youtube.com/@freecodecamp
+2. Linux
+Learn:
+
+Linux filesystem
+Terminal commands
+Permissions and users
+Processes and services
+SSH
+Bash fundamentals
+YouTube:
+
+Learn Linux TV: https://www.youtube.com/@LearnLinuxTV
+NetworkChuck: https://www.youtube.com/@NetworkChuck
+3. Python
+Learn:
+
+Python fundamentals
+Functions and data structures
+File handling
+JSON
+HTTP requests
+API interaction
+Basic automation
+YouTube:
+
+freeCodeCamp Python courses: https://www.youtube.com/@freecodecamp
+PROJECT: Build a Python HTTP response and security-header reporting utility for your own applications and authorized test environments.
+
+PHASE 2 — WEB DEVELOPMENT (MONTH 3)
+4. Understand how websites work
+Learn in this order:
+
+HTML
+CSS
+JavaScript
+Frontend vs backend
+REST APIs
+JSON
+Authentication
+Sessions and cookies
+SQL and databases
+Basic backend development
+YouTube:
+
+Traversy Media: https://www.youtube.com/@TraversyMedia
+freeCodeCamp: https://www.youtube.com/@freecodecamp
+Fireship: https://www.youtube.com/@Fireship
+PROJECTS:
+
+Build a login and registration application.
+Build a simple e-commerce application.
+Build a REST API with user and administrator roles.
+PHASE 3 — CYBERSECURITY FUNDAMENTALS (MONTH 4)
+5. Security fundamentals
+Learn:
+
+CIA triad
+Authentication vs authorization
+Encryption and hashing
+Common vulnerabilities
+Threat modeling
+Risk assessment
+Security controls
+OWASP
+Responsible disclosure
+YouTube:
+
+Professor Messer Security+: https://www.youtube.com/@professormesser
+The Cyber Mentor: https://www.youtube.com/@TheCyberMentor
+John Hammond: https://www.youtube.com/@_JohnHammond
+6. Burp Suite
+Learn:
+
+Proxy
+HTTP history
+Repeater
+Decoder
+Intruder fundamentals
+Request and response analysis
+YouTube:
+
+Official PortSwigger channel: https://www.youtube.com/@PortSwiggerTV
+PROJECT: Set up a local web application and learn how to inspect its HTTP traffic using Burp Suite.
+
+PHASE 4 — WEB APPLICATION SECURITY (MONTHS 5–7)
+7. OWASP Top 10
+Study:
+
+Broken access control
+Authentication failures
+Injection
+Cryptographic failures
+Security misconfiguration
+Insecure design
+SSRF
+Logging and monitoring failures
+Additional vulnerability topics:
+
+XSS
+CSRF
+IDOR
+SQL injection
+File upload security
+Business logic vulnerabilities
+Session security
+YouTube:
+
+PortSwigger: https://www.youtube.com/@PortSwiggerTV
+The Cyber Mentor: https://www.youtube.com/@TheCyberMentor
+John Hammond: https://www.youtube.com/@_JohnHammond
+PRACTICAL LEARNING:
+
+PortSwigger Web Security Academy: https://portswigger.net/web-security
+TryHackMe: https://tryhackme.com/
+OWASP Juice Shop: https://owasp.org/www-project-juice-shop/
+PROJECT: Conduct a complete security assessment of OWASP Juice Shop in your local lab.
+
+Document:
+
+Vulnerability category
+Root cause
+Evidence
+Security impact
+Recommended fix
+PHASE 5 — API SECURITY (MONTH 8)
+8. API security
+Learn:
+
+REST API security
+Authentication and authorization
+JWT security
+Broken Object Level Authorization
+Broken Function Level Authorization
+Rate limiting
+API key management
+GraphQL security
+Excessive data exposure
+YouTube:
+
+freeCodeCamp: https://www.youtube.com/@freecodecamp
+OWASP: https://www.youtube.com/@OWASPGLOBAL
+PROJECT: Build a REST API and create a professional security assessment covering authentication, authorization and data exposure.
+
+PHASE 6 — AI APPLICATION SECURITY (MONTH 9)
+9. OWASP LLM Top 10
+Learn:
+
+Prompt injection
+Sensitive information disclosure
+Insecure output handling
+Data and model poisoning
+Supply chain vulnerabilities
+Insecure plugin design
+Excessive agency
+Model denial of service
+Model theft
+Resources:
+
+OWASP: https://owasp.org/
+PortSwigger Web LLM attacks: https://portswigger.net/web-security/llm-attacks
+HackerOne: https://www.youtube.com/@HackerOne
+PROJECTS:
+
+AI chatbot security assessment.
+RAG application security assessment.
+AI agent permission and access-control assessment.
+Focus on protecting user data, enforcing permissions, and preventing unintended actions.
+
+PHASE 7 — BUG BOUNTY & PROFESSIONAL RESEARCH (MONTHS 10–11)
+10. Bug bounty methodology
+Learn:
+
+Vulnerability research methodology
+Asset scope and authorization
+Vulnerability validation
+Security impact assessment
+Responsible disclosure
+Professional report writing
+YouTube:
+
+NahamSec: https://www.youtube.com/@NahamSec
+HackerOne: https://www.youtube.com/@HackerOne
+Intigriti: https://www.youtube.com/@Intigriti
+John Hammond: https://www.youtube.com/@_JohnHammond
+PRACTICE:
+
+Hacker101: https://www.hacker101.com/
+HackerOne Hacktivity: https://hackerone.com/hacktivity
+IMPORTANT: Only test authorized assets and follow program scope and rules. Never perform unsolicited testing on random companies.
+
+PROJECT: Write 5–10 professional vulnerability reports based on your own authorized lab research.
+
+Each report should include:
+
+Title
+Vulnerability category
+Affected component
+Evidence
+Security impact
+Remediation
+PHASE 8 — PORTFOLIO & INTERNATIONAL JOB PREPARATION (MONTH 12)
+11. Build a GitHub portfolio
+Complete these five projects:
+
+PROJECT 1: Web application security assessment.
+
+PROJECT 2: REST API security assessment.
+
+PROJECT 3: AI chatbot security assessment.
+
+PROJECT 4: Python security automation utility.
+
+PROJECT 5: Professional vulnerability research reports.
+
+12. Prepare for interviews
+Learn:
+
+Web security fundamentals
+Networking fundamentals
+Linux
+Burp Suite
+OWASP vulnerabilities
+API security
+Secure coding
+Security reporting
+Technical communication
+13. Apply for these positions
+Primary:
+
+Junior Application Security Analyst
+Junior Web Application Penetration Tester
+Junior Security Consultant
+Vulnerability Assessment Analyst
+Secondary:
+
+Junior Product Security Engineer
+Security Analyst
+Junior API Security Engineer
+AI Application Security Analyst
+Target companies with international offices, graduate programmes, relocation opportunities and legitimate security hiring programmes.
+
+DAILY STUDY SCHEDULE
+90 minutes: YouTube learning.
+90 minutes: Hands-on labs.
+60 minutes: Projects.
+30 minutes: Revision and documentation.
+Every video topic must be followed by practical work.
+
+FINAL CAREER OBJECTIVE
+Become a technically capable application security professional who can:
+
+Understand how modern websites and APIs work.
+Identify and assess security weaknesses.
+Use Burp Suite and professional testing tools.
+Assess AI-powered applications.
+Write high-quality security reports.
+Communicate findings to developers.
+Demonstrate skills through a professional portfolio.
+Ultimate goal: Secure an international technology/security position with relocation sponsorship and build a career abroad.
+
+My actual decision for your career
+My recommendation: AI + Security hybrid
+I would NOT recommend completely abandoning AI and starting again from zero.
+
+Here's why:
+
+Path
+
+My assessment
+
+Generic RAG/ChatGPT projects
+
+Very competitive
+
+Pure junior bug bounty hunting
+
+Unpredictable career entry
+
+Junior web pentesting
+
+Viable, but experience barriers
+
+AI application security
+
+Interesting specialization, requires strong foundations
+
+AI engineering + application security
+
+My preferred long-term positioning
+
+You already have experience with RAG, Memory RAG and LangGraph. That is useful. Don't throw it away.
+
+The career identity I'd build
+AI Application Security Engineer / Product Security Engineer
+
+You would understand:
+
+Building AI applications.
+
+RAG and agent architectures.
+
+Backend development and APIs.
+
+Authentication and authorization.
+
+Web application security.
+
+LLM security.
+
+Cloud deployment and security.
+
+That combination is more differentiated than simply saying you're a RAG developer or a beginner bug bounty hunter.
+
+How I'd divide your next year
+60%: Web application security and API security.
+
+25%: AI application engineering and AI security.
+
+15%: Cloud, deployment, portfolio and job applications.
+
+Start applying before month 12. Don't wait until your roadmap is complete.
+
+One more thing about moving abroad
+Don't make remote employment your only route. Target employers offering relocation or skilled-worker sponsorship, and research eligibility requirements in countries such as Germany, the Netherlands, Ireland and the UK.
+
+Useful official starting points:
+
+Germany skilled-worker opportunities
+
+Netherlands immigration and work permits
+
+Ireland employment permits
+
+UK Skilled Worker visa
+
+A degree, relevant experience, and an employer willing to sponsor you can matter as much as your technical portfolio.
+
+I need to know four things before making the final career decision
+These are important because I don't want you spending another year learning something that doesn't get you closer to relocation.
+
+1. What's your educational background?
+
+
+Bachelor's in CS / IT
+
+Other engineering degree
+
+Non-technical bachelor's
+
+Diploma / studying / no degree
+2. Do you have professional work experience?
+
+
+No professional experience
+
+Less than one year
+
+1–2 years
+
+More than 2 years
+3. How strong is your existing AI portfolio?
+
+
+RAG, Memory RAG and LangGraph projects; no paid experience
+
+Deployed AI applications with cloud and backend
+
+Mostly tutorial-level projects
+
+Professional AI experience
+4. What's your biggest priority?
+
+
+Get a sponsored job abroad ASAP
+
+Build a high-paying long-term career
+
+I genuinely love cybersecurity
+
+Equally interested in AI and cybersecurity
+My biggest concern isn't whether you can learn cybersecurity or AI. It's whether you choose a path that employers overseas will actually hire and sponsor you for. That's what I want us to optimize for.
+
+Worked for 12s
+
+
+Give me your honest final career recommendation between AI, cybersecurity and AI application security. My background: Bachelor's in Computer Science / IT. Experience: No professional experience. Existing AI portfolio: I have built RAG, Memory RAG and LangGraph projects, but no paid experience. Main priority: Get a sponsored job abroad as quickly as realistically possible. My ultimate goal is an international job with relocation sponsorship. Give me a realistic strategy, not motivational advice.
+
+My honest recommendation: Stay in AI engineering, specialize in AI application security, and keep cybersecurity as your second skill set.
+Given your bachelor's degree in CS/IT, lack of professional experience, existing RAG/Memory RAG/LangGraph projects, and goal of getting a job abroad with relocation sponsorship, I would not restart your career from zero in pure cybersecurity.
+
+I would choose this career direction:
+
+My recommended career direction
+AI Application Security Engineer
+With a foundation in backend engineering, production AI systems, cloud deployment, and application security.
+
+Your technical identity:
+
+AI engineering
+
+Backend and API development
+
+RAG and AI agents
+
+Application security
+
+LLM security
+
+Cloud and deployment
+
+But there's an important distinction: I recommend becoming an AI/backend engineer who understands security first, rather than immediately applying for jobs titled AI Security Engineer.
+
+The latter is a narrower, more specialized position and may be harder to enter without professional experience.
+
+1. Comparing your three career options
+Here's how I'd assess them for your particular situation.
+
+Factor
+
+AI engineering
+
+Cybersecurity
+
+AI application security
+
+Existing skills you can reuse
+
+High
+
+Low–medium
+
+High
+
+Need to restart learning
+
+Low
+
+High
+
+Medium
+
+Entry-level opportunities
+
+Competitive
+
+Competitive
+
+Narrower
+
+Portfolio value
+
+High
+
+High
+
+High
+
+International specialization
+
+High
+
+High
+
+High
+
+Suitable as first job target
+
+Yes
+
+Yes, with foundations
+
+Less commonly
+
+Long-term potential
+
+Strong
+
+Strong
+
+Strong
+
+These are qualitative assessments, not measured hiring probabilities.
+
+What current research says
+There are two particularly useful findings:
+
+The Linux Foundation's 2026 European tech talent report found positive hiring demand for AI-specific roles, but a contraction in entry-level technical roles in Europe. It also identified AI security and risk management as capability gaps. 
+
+linuxfoundation.org
++1
+
+The UK government's 2026 cybersecurity labour-market report found that only 16% of core cybersecurity job postings were open to applicants with less than one year of experience. 
+
+GOV.UK
+
+My interpretation: neither path guarantees an easy first job. But you already have an investment in AI, and you can use that investment while learning security.
+
+2. The job titles I would target
+Don't restrict yourself to the title "AI Security Engineer."
+
+I'd organize your job search into three levels.
+
+Primary targets
+Apply for these first
+
+Junior Python Backend Engineer
+
+AI Engineer
+
+Junior Software Engineer – AI Products
+
+Backend Engineer – LLM Applications
+
+AI Integration Engineer
+
+Secondary targets
+Apply as your security skills improve
+
+Product Security Engineer
+
+Junior Application Security Engineer
+
+Security Automation Engineer
+
+AI Security Engineer
+
+Long-term targets
+After gaining professional experience
+
+AI Application Security Specialist
+
+Product Security Specialist
+
+LLM Security Engineer
+
+AI Red Team Engineer
+
+Why include backend engineering?
+
+Because a company hiring someone to build AI products needs people who understand APIs, databases, authentication, deployment, reliability, and security.
+
+You can compete for a broader range of software jobs while developing your specialization.
+
+3. Your biggest obstacle is not choosing the right technology. It's getting your first professional experience.
+I want to emphasize this.
+
+You have:
+
+A CS/IT bachelor's degree.
+
+Practical AI project experience.
+
+No professional experience.
+
+An international relocation goal.
+
+Your missing piece is professional credibility.
+
+A GitHub project is useful, but an employer may still ask:
+
+Have you worked on a production application?
+
+Have you handled real users?
+
+Can you deploy and maintain a service?
+
+Can you debug problems independently?
+
+Can you work with an existing codebase?
+
+Can you communicate with other engineers?
+
+You need to bridge that gap.
+
+What I'd do differently from your previous AI job search
+Instead of building another five impressive-looking RAG demos, build one production-quality AI application.
+
+Build your SaaS MVP or AI automation system (launch fast, scale smart) | Osdire
+ 
+Project: Production-grade AI knowledge assistant
+
+Build a real application with:
+
+RAG with document ingestion.
+
+Hybrid search and reranking.
+
+Conversation memory.
+
+LangGraph agent workflows.
+
+Authentication and role-based access.
+
+PostgreSQL and vector database.
+
+FastAPI backend.
+
+Docker deployment.
+
+CI/CD.
+
+Logging, monitoring and evaluation.
+
+Rate limiting and secure API handling.
+
+Protection against prompt injection and unauthorized document retrieval.
+
+Deliverables:
+
+Live deployed application.
+
+Public GitHub repository.
+
+Architecture diagram.
+
+Automated tests.
+
+Demo video.
+
+Technical case study.
+
+Security assessment and remediation documentation.
+
+This one project should demonstrate backend engineering, AI engineering, deployment, and security.
+
+It should not be just a collection of features. It should demonstrate that you can build and maintain software.
+
+4. Your realistic 12-month execution strategy
+I would not spend the entire year studying before applying for jobs.
+
+Period
+
+Main objective
+
+Months 1–2
+
+Python, FastAPI, SQL, Docker, cloud fundamentals
+
+Months 3–4
+
+Build and deploy production-quality AI application
+
+Months 5–6
+
+Application security, OWASP, Burp Suite, API security
+
+Months 7–8
+
+AI security, LLM security, threat modeling
+
+Months 9–10
+
+Open-source contributions, internships, freelance or junior work
+
+Months 11–12
+
+Interview preparation, international applications, portfolio refinement
+
+Your weekly allocation
+40% AI/backend engineering.
+
+30% application and API security.
+
+20% projects and open-source contributions.
+
+10% job applications and networking.
+
+Start applying for jobs as soon as you have one strong deployed project. Don't wait until month 12.
+
+Your first professional experience matters
+Apply to:
+
+Local software companies in Bangladesh.
+
+AI startups.
+
+International startups hiring remote engineers.
+
+Paid internships.
+
+Junior backend positions.
+
+AI product development teams.
+
+If you receive a legitimate software engineering opportunity locally, don't reject it simply because it isn't an overseas job.
+
+A year of real engineering experience can make your subsequent international applications substantially more credible.
+
+5. Which countries should you target?
+For someone applying from Bangladesh, I'd investigate these markets rather than blindly applying worldwide.
+
+About ACCELERAID — Built at the Intersection of AI and Banking
+ 
+1. Germany
+
+Worth prioritizing.
+
+Strong engineering and technology ecosystem.
+
+EU Blue Card route.
+
+IT employment pathways.
+
+The 2026 Blue Card salary threshold is €50,700 normally, or €45,934.20 for qualifying shortage occupations and new entrants, subject to conditions. Your degree and job offer must meet the relevant requirements.
+
+Official Blue Card information
+Adyen stock gains momentum as India expansion and strong H1 2026 figures draw analyst support
+ 
+2. Netherlands
+
+Interesting for AI and software companies.
+
+International technology companies.
+
+English-speaking technical workplaces.
+
+Highly skilled migrant visa.
+
+The employer must be an IND-recognised sponsor. Salary requirements depend on your circumstances and age.
+
+Official immigration requirements · 2026 salary thresholds
+
+London from the Air: Stunning Aerial Photos by Jason Hawkes | IBTimes UK
+ 
+3. United Kingdom
+
+Attractive technology market, but sponsorship can be a significant hurdle.
+
+Skilled Worker sponsorship.
+
+Approved employer required.
+
+Salary and occupation eligibility requirements.
+
+The standard salary threshold is currently £41,700 or the applicable occupation going rate, whichever is higher, subject to exceptions.
+
+Official Skilled Worker visa requirements
+These are target markets to research, not a guarantee that junior positions will sponsor overseas applicants. Verify immigration rules when applying because thresholds change.
+
+6. What I would NOT do
+I wouldn't abandon AI and spend 12 months learning generic ethical hacking.
+
+I wouldn't spend six months collecting certificates without building anything.
+
+I wouldn't build another basic RAG chatbot.
+
+I wouldn't rely on bug bounty income as my career plan.
+
+I wouldn't apply exclusively for remote jobs.
+
+I wouldn't wait until becoming an expert before applying.
+
+One particularly useful finding from ISC2's hiring research: employers often value hands-on IT experience and entry-level certifications alongside education. A CS degree alone doesn't demonstrate workplace readiness. 
+
+isc2.org
+
+7. My final decision
+Choose AI engineering as your entry path. Make security your specialization.
+First job target
+AI Engineer / Python Backend Engineer
+
+Technical specialization
+AI Application Security
+
+Long-term career target
+AI Security Engineer / Product Security Engineer
+
+Geographical target
+Germany, Netherlands, UK and international startups with sponsorship.
+
+I would allocate your next year approximately like this:
+
+50% production AI and backend engineering.
+
+30% application and AI security.
+
+20% professional experience, networking and job applications.
+
+One final reality check: Getting an overseas sponsored job directly from Bangladesh within 12 months, with no professional experience, is an ambitious outcome. It is possible, but I would not build your entire plan around that deadline. A first paid engineering role followed by an international move may be the more dependable route.
+
+Your bachelor's degree is an asset. Your AI projects are an asset. Now you need evidence that you can work as an engineer, not just complete tutorials.
+
+One thing I want you to investigate before we finalize your strategy
+There is a potentially important alternative: applying for a master's degree in Germany or another European country, then using the local graduate employment pathway.
+
+This can be an alternative route to relocation, although tuition, living costs, admission requirements and visa rules need careful consideration.
+
+I would compare that route against direct employment rather than assuming a sponsored job is the only way abroad.
+
+My bottom line: Don't throw away your AI career. Don't become a generic beginner hacker. Become a strong backend/AI engineer who can build secure AI products. That is the direction I'd invest the next year in.
+
+Worked for 13s
+
+Log in for more personalized help with work, projects, and career goals.
+
+Continue with Google
+
+Log in
+but i heard ppl after joining a job,learn new tech alongside job..where i have 12month time for this new domain..can you suggest some ai production ready project yt video full tutorial?
+
+Yes. And I think this is an important realization.
+
+You don't need to learn every technology before getting hired. You need to become employable in one role, then learn the remaining technologies while working.
+
+That's exactly why I'd now prioritize getting you job-ready as a Python Backend / AI Engineer, rather than spending the next 12 months studying AI security theory or restarting with cybersecurity fundamentals.
+
+You already know RAG, Memory RAG and LangGraph. Your next step should be learning how to turn those projects into software that real companies can deploy, maintain and sell.
+
+The 5 YouTube tutorials I'd prioritize
+I've selected these based on actual project coverage, not just popularity.
+
+Build a Full-Stack GenAI Project in 4 Hours (FastAPI, React, Supabase) - Content Creators - Art of Smart
+ 
+My first choice
+1. Build a Full-Stack GenAI Project – Dave Ebbelaar
+
+Approximately 4 hours · FastAPI, React, Supabase
+
+Build a Document Copilot with:
+
+Authentication and chat history.
+
+PostgreSQL and pgvector.
+
+Document ingestion and RAG.
+
+Hybrid search and citations.
+
+Deployment using Railway.
+
+Why: This is close to the kind of end-to-end AI product I'd want in your portfolio. 
+
+Natokhd
++1
+
+Python - freeCodeCamp.org
+ 
+Best for production RAG
+2. Production RAG with LangChain & Vector Databases – freeCodeCamp
+
+Approximately 7.5 hours
+
+Covers:
+
+RAG architecture and debugging.
+
+Hybrid search.
+
+LangSmith observability.
+
+Supabase and pgvector.
+
+Security layers.
+
+LangGraph agents.
+
+Production hosting and scaling.
+
+Why: This goes beyond basic RAG and discusses production problems that many portfolio projects ignore. 
+
+YouTube
++1
+
+- YouTube
+ 
+Backend engineering
+3. FastAPI Zero to Production-Ready Backend – Asadullah Shehbaz
+
+Three-part course series · Approximately 20+ hours
+
+Covers:
+
+JWT and OAuth2 authentication.
+
+PostgreSQL and database migrations.
+
+Async backend development.
+
+Redis and background jobs.
+
+Pytest.
+
+Docker, React and AWS deployment.
+
+Why: Your RAG projects won't impress backend hiring managers if you cannot build a reliable backend around them.
+
+Free Video: RAG from Scratch with Llama 3.1 - Building a Custom Data Chatbot from Venelin Valkov | Class Central
+ 
+4. RAG from Scratch to Deployed API – Venelin Valkov
+
+Approximately 30 minutes
+
+Covers:
+
+Retriever fundamentals.
+
+RAG implementation.
+
+FastAPI streaming.
+
+MLflow tracing.
+
+Docker and deployment.
+
+Why: A compact demonstration of the full RAG-to-API workflow. Use it as a refresher, not as a substitute for the longer courses. 
+
+LangChain & Ollama - YouTube
++1
+
+One correction: the first and fourth recommendations are different projects, but the fourth is a short introductory RAG build. Don't confuse a deployed demo with a fully production-hardened service.
+
+The project I'd actually build: AI Document Copilot
+Don't build all five projects. Combine the strongest elements of the first three into one flagship project.
+
+Ibrahim STOURI | Full-Stack & Software Engineer – Morocco
+ 
+Knowledge Management designs, themes, templates and downloadable graphic elements on Dribbble
+ 
+Trust & Citations | Courdx - Every Answer Verified
+
+ 
+Recommended technology stack
+Layer
+
+Technology
+
+Frontend
+
+React / Next.js
+
+Backend
+
+Python + FastAPI
+
+Database
+
+PostgreSQL
+
+Vector search
+
+pgvector
+
+AI
+
+OpenAI API or another LLM
+
+Framework
+
+LangChain + LangGraph
+
+Authentication
+
+JWT / OAuth
+
+Background tasks
+
+Celery + Redis
+
+Deployment
+
+Docker + AWS
+
+Testing
+
+Pytest
+
+Monitoring
+
+LangSmith / OpenTelemetry
+
+Features that will make it stand out
+Don't stop when the tutorial ends.
+
+Add these yourself:
+
+Multi-user authentication.
+
+Document-level permissions.
+
+Separate knowledge bases for different organizations.
+
+Streaming AI responses.
+
+Hybrid retrieval and reranking.
+
+Conversation memory.
+
+Evaluation of retrieval quality and answer faithfulness.
+
+Background document processing.
+
+API rate limiting.
+
+Audit logs.
+
+Automated testing.
+
+CI/CD pipeline.
+
+Your security knowledge can become a differentiator here.
+
+For example, prove that User A cannot retrieve User B's private documents, even when both use the same application.
+
+That's a meaningful engineering and security problem.
+
+Your next 90 days
+Days 1–20: Backend
+
+Follow the FastAPI course. Build authentication, database models, APIs, tests and Docker setup.
+
+Days 21–45: AI application
+
+Follow Dave Ebbelaar's Document Copilot tutorial. Rebuild the project yourself.
+
+Days 46–65: Production RAG
+
+Follow the freeCodeCamp production RAG course. Add evaluation, observability, hybrid retrieval and security.
+
+Days 66–80: Deployment
+
+Deploy your application, add CI/CD, monitoring, error handling and documentation.
+
+Days 81–90: Job applications
+
+Prepare your GitHub, resume, demo video and technical case study. Start applying to junior backend and AI engineering positions.
+
+What I want you to stop doing
+Stop collecting AI tutorials.
+
+Stop building another basic PDF chatbot.
+
+Stop changing frameworks every month.
+
+Stop waiting until you know everything to apply.
+
+Stop treating every new technology as a prerequisite for employment.
+
+Learn enough to build one excellent product, then apply.
+
+One more strategic point
+If your goal is relocation, a backend/AI engineering job is your immediate entry target. You can learn advanced LangGraph, Kubernetes, cloud security, and LLM security after entering the industry.
+
+You don't need to master everything before your first job.
+
+My recommendation: spend the next three months building the Document Copilot, while applying as soon as it's credible. Keep the remaining nine months flexible based on interview feedback and opportunities.
+
+I would rather see you with one deployed, tested, documented application and your first professional experience than ten unfinished AI and cybersecurity projects.
+
+

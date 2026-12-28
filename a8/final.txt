@@ -1,0 +1,551 @@
+Full Production-Focused AI Tutorials on YouTube
+End-to-End Agent Deployment & LLMOps: LLMOps From Beginner to Pro in 12 Hours | Build & Deploy Production AI Agents | FULL COURSE (@aiasadullah) — covers building, testing, securing, monitoring, and deploying production-style AI agents with LangGraph, FastAPI, Docker, and AWS.
+
+Production RAG & Vector DBs: Production RAG with LangChain & Vector Databases – Full Course (@freecodecamp) — focuses on debugging, optimizing, and scaling RAG systems rather than basic toy pipelines.
+
+Agentic RAG with LangGraph: Stop Using Basic RAG — Build Agentic RAG with LangGraph (Full Tutorial) (@learninghub_ak) — builds stateful LangGraph retrieval loops with query rewriting, retrieval evaluation, reflection, and retries.
+
+Stateful Production Agents: LangGraph: Build Production AI Agents (The Pattern 57% of Companies Use) (@vincibits) — demonstrates persistent state, conditional routing, checkpointing, and human-in-the-loop approvals.
+
+Deploying LangGraph as an API: Deploy ANY Langgraph AI Agent in Minutes! (@KennethLiao) — shows turning a LangGraph agent into a hosted API with state persistence and streaming.
+
+
+
+vs 
+
+
+
+
+
+
+
+The 5 YouTube tutorials I'd prioritize
+I've selected these based on actual project coverage, not just popularity.
+
+Build a Full-Stack GenAI Project in 4 Hours (FastAPI, React, Supabase) - Content Creators - Art of Smart
+ 
+My first choice
+1. Build a Full-Stack GenAI Project – Dave Ebbelaar
+
+Approximately 4 hours · FastAPI, React, Supabase
+
+Build a Document Copilot with:
+
+Authentication and chat history.
+
+PostgreSQL and pgvector.
+
+Document ingestion and RAG.
+
+Hybrid search and citations.
+
+Deployment using Railway.
+
+Why: This is close to the kind of end-to-end AI product I'd want in your portfolio. 
+
+Natokhd
++1
+
+Python - freeCodeCamp.org
+ 
+Best for production RAG
+2. Production RAG with LangChain & Vector Databases – freeCodeCamp
+
+Approximately 7.5 hours
+
+Covers:
+
+RAG architecture and debugging.
+
+Hybrid search.
+
+LangSmith observability.
+
+Supabase and pgvector.
+
+Security layers.
+
+LangGraph agents.
+
+Production hosting and scaling.
+
+Why: This goes beyond basic RAG and discusses production problems that many portfolio projects ignore. 
+
+YouTube
++1
+
+- YouTube
+ 
+Backend engineering
+3. FastAPI Zero to Production-Ready Backend – Asadullah Shehbaz
+
+Three-part course series · Approximately 20+ hours
+
+Covers:
+
+JWT and OAuth2 authentication.
+
+PostgreSQL and database migrations.
+
+Async backend development.
+
+Redis and background jobs.
+
+Pytest.
+
+Docker, React and AWS deployment.
+
+Why: Your RAG projects won't impress backend hiring managers if you cannot build a reliable backend around them.
+
+Free Video: RAG from Scratch with Llama 3.1 - Building a Custom Data Chatbot from Venelin Valkov | Class Central
+ 
+4. RAG from Scratch to Deployed API – Venelin Valkov
+
+Approximately 30 minutes
+
+Covers:
+
+Retriever fundamentals.
+
+RAG implementation.
+
+FastAPI streaming.
+
+MLflow tracing.
+
+Docker and deployment.
+
+Why: A compact demonstration of the full RAG-to-API workflow. Use it as a refresher, not as a substitute for the longer courses. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Tutorial
+
+My verdict
+
+Reason
+
+AI Asadullah – LLMOps
+
+Keep
+
+Testing, monitoring, deployment and operations
+
+freeCodeCamp – Production RAG
+
+Keep
+
+Core RAG engineering
+
+LearningHub AK – Agentic RAG
+
+Optional
+
+Advanced retrieval patterns
+
+VinciBits – Production Agents
+
+Keep selectively
+
+Stateful workflows and checkpoints
+
+Kenneth Liao – LangGraph deployment
+
+Keep
+
+Deployment and API integration
+
+Dave Ebbelaar – Full-stack GenAI
+
+Keep
+
+Complete application development
+
+FastAPI – Production Backend
+
+Essential
+
+Backend engineering fundamentals
+
+Venelin Valkov – RAG to API
+
+Remove from main curriculum
+
+Mostly overlaps with the longer RAG courses
+
+The biggest gap in both lists is not another AI tutorial. It's deeper software engineering: testing, database design, cloud infrastructure, CI/CD, reliability and maintainability.
+
+2. My final recommended learning order
+I'd use this sequence instead of following either list independently.
+
+Step 1 — Build a complete AI product
+
+Must do
+Dave Ebbelaar — Full-Stack GenAI Project
+
+Build a Full-Stack GenAI Project in 4 Hours (FastAPI, React, Supabase) - Content Creators - Art of Smart
+ 
+Watch the full tutorial
+Learn the complete application lifecycle:
+
+Frontend and backend integration.
+
+Authentication and chat history.
+
+Document ingestion.
+
+RAG and citations.
+
+PostgreSQL and pgvector.
+
+Deployment.
+
+This is your foundation project. The tutorial covers these components in one coherent application. 
+
+YouTube
++1
+
+Step 2 — Master production RAG
+
+Must do
+freeCodeCamp — Production RAG with LangChain
+
+Production RAG with LangChain & Vector Databases – Full Course // TRAIN BRAIN - Evolve Your Brain
+ 
+Watch the 7-hour 38-minute course
+Focus on:
+
+RAG debugging.
+
+Hybrid search.
+
+Reranking and retrieval optimization.
+
+LangSmith observability.
+
+Scaling and vector database costs.
+
+Security layers.
+
+Agentic RAG.
+
+Important: You don't need to implement every advanced technique. Understand when each is useful. 
+
+freeCodeCamp
++1
+
+Step 3 — Become a proper backend engineer
+
+Must do
+Asadullah Shehbaz — FastAPI Production Backend
+
+Continue with your proposed FastAPI course.
+
+Prioritize:
+
+PostgreSQL and migrations.
+
+JWT and OAuth.
+
+Redis and background jobs.
+
+Async programming.
+
+Pytest.
+
+Docker.
+
+AWS deployment.
+
+Don't just learn how to make an endpoint. Learn how to operate a backend application.
+
+Step 4 — Learn stateful AI agents
+
+Selective
+VinciBits — Production LangGraph Agents
+
+From your first list, study:
+
+State management.
+
+Checkpointing.
+
+Conditional routing.
+
+Human-in-the-loop approvals.
+
+Persistent workflows.
+
+These concepts are more valuable than building another basic tool-calling chatbot.
+
+Step 5 — Learn LLMOps
+
+Selective
+AI Asadullah — LLMOps From Beginner to Pro
+
+Focus on:
+
+Automated testing.
+
+Evaluation.
+
+Tracing.
+
+Monitoring.
+
+Deployment.
+
+Cost and latency management.
+
+Production security.
+
+Use this to fill gaps left by your main project.
+
+3. What I'd remove or postpone
+Resource
+
+Decision
+
+LearningHub AK Agentic RAG
+
+Postpone; freeCodeCamp already covers self-correcting retrieval
+
+Kenneth Liao LangGraph deployment
+
+Postpone; first learn deployment through your main project
+
+Venelin Valkov short RAG tutorial
+
+Remove from main sequence; unnecessary repetition
+
+Extra beginner RAG tutorials
+
+Remove
+
+Multiple LangGraph agent courses
+
+Don't watch all of them
+
+One caveat: I could verify the Dave Ebbelaar and freeCodeCamp tutorials, but not independently confirm the exact contents of every creator-specific video in your first list. Check the actual chapter list before committing to those courses.
+
+4. Don't make five tutorial projects. Make two excellent projects.
+This is the biggest change I'd make.
+
+Flagship project 1
+Multi-tenant AI Document Intelligence SaaS
+Ibrahim STOURI | Full-Stack & Software Engineer – Morocco
+ 
+This is your Dave Ebbelaar project, upgraded with production engineering.
+
+Add these features yourself:
+
+Organization and team management.
+
+Role-based document permissions.
+
+Hybrid retrieval and reranking.
+
+Conversation persistence.
+
+Streaming responses.
+
+Document ingestion background workers.
+
+RAG evaluation dataset.
+
+Automated testing.
+
+Rate limiting and audit logs.
+
+Docker and CI/CD.
+
+Monitoring and error tracking.
+
+Hiring signal: AI engineering + backend + database + security + deployment.
+
+Flagship project 2
+AI Workflow Automation Agent
+Production AI Playbook: Human Oversight – n8n Blog
+ 
+Build a LangGraph-powered business workflow application.
+
+Example: An AI support-ticket processing system.
+
+Reads incoming support tickets.
+
+Classifies and prioritizes requests.
+
+Retrieves relevant company policies.
+
+Drafts responses.
+
+Requests human approval for sensitive actions.
+
+Tracks workflow state.
+
+Maintains execution history.
+
+Handles retries and failures.
+
+Technology: LangGraph, FastAPI, PostgreSQL, Redis, Docker, monitoring.
+
+Hiring signal: Agent engineering + workflow orchestration + reliability.
+
+Notice that project two is NOT another RAG chatbot. It demonstrates a different engineering capability.
+
+5. What production-ready actually means
+A tutorial calling its application production-ready doesn't automatically make it production-ready.
+
+Before putting either project on your resume, check these requirements:
+
+Production readiness checklist
+
+0/12 completed
+
+Authentication and authorization
+
+Database migrations and proper schema design
+
+Automated unit and integration tests
+
+Input validation and error handling
+
+RAG evaluation with a repeatable test dataset
+
+Logging, tracing and monitoring
+
+Rate limiting and cost controls
+
+Secrets management
+
+Docker and CI/CD
+
+Deployment documentation
+
+Security testing and remediation
+
+Architecture diagram and demo video
+6. My suggested 6-month execution plan
+Month
+
+Main task
+
+1
+
+Dave Ebbelaar tutorial + rebuild application
+
+2
+
+FastAPI, PostgreSQL, testing and backend improvements
+
+3
+
+Production RAG course + retrieval optimization
+
+4
+
+LangGraph workflows + human approvals
+
+5
+
+LLMOps, deployment, monitoring and security
+
+6
+
+Finish second project, portfolio, interviews and applications
+
+You have 12 months available, but I wouldn't use all 12 just to study.
+
+Use months 7–12 for:
+
+Applying consistently.
+
+Open-source contributions.
+
+Internships and paid work.
+
+Interview preparation.
+
+Improving projects based on actual interview feedback.
+
+Learning application security alongside development.
+
+My final verdict
+Follow this combination
+Dave Ebbelaar — Full-stack GenAI.
+
+freeCodeCamp — Production RAG.
+
+Asadullah — FastAPI backend.
+
+VinciBits — LangGraph stateful agents.
+
+AI Asadullah — LLMOps.
+
+Remove: Venelin's short RAG tutorial from your main curriculum, and postpone the duplicate agentic RAG and LangGraph deployment courses.
+
+One flagship SaaS + one workflow agent + professional-quality documentation is a stronger portfolio than ten tutorial clones.
+
+And remember your actual objective: get your first engineering job, not become a walking encyclopedia of AI frameworks.
+
+I would start applying after the first project is deployed, not after all five courses are completed.
+
