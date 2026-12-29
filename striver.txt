@@ -1,0 +1,2 @@
+i will give you youtube video link..you will give c++ code shown in the video ,beginner friendly.use #include <bits/stdc++.h>
+using namespace std; at the start of code............ with all leetcode codeforce or other websites problem links where i can copy paste that code and get accepted
